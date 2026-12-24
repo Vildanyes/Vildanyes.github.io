@@ -36,9 +36,8 @@
     ::selection { background: var(--accent); color: #000; }
 
     /* ---------- Hintergrund ---------- */
-    #himmel, #spur { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #himmel { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #himmel { z-index: -2; }
-    #spur { z-index: -1; }
     /* Ersatz-Planet, falls WebGL oder JavaScript nicht läuft */
     .ersatz {
       position: absolute; z-index: -3; top: 48vh; right: -18vw; width: 70vw; max-width: 620px; aspect-ratio: 1;
@@ -48,18 +47,13 @@
     .gl .ersatz { display: none; }
 
     /* ---------- Eigener Mauszeiger ---------- */
-    #zeiger, #ring { display: none; position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; border-radius: 50%; }
+    #zeiger { display: none; position: fixed; left: 0; top: 0; z-index: 50; width: 40px; height: 40px; margin: -20px 0 0 -20px; pointer-events: none; }
+    #zeiger svg { display: block; width: 100%; height: 100%; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
     .maus, .maus * { cursor: none !important; }
-    .maus #zeiger, .maus #ring { display: block; }
-    #zeiger { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--text); box-shadow: 0 0 14px 2px rgba(255, 138, 92, .75); }
-    #ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
-    #ring::before {
-      content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(244, 239, 232, .55);
-      transition: transform .3s cubic-bezier(.2, .8, .2, 1), background .3s, border-color .3s;
-    }
-    #ring.link::before { transform: scale(1.75); border-color: var(--accent); background: rgba(255, 138, 92, .14); }
-    #ring.klick::before { transform: scale(.7); }
-    .maus-weg #zeiger, .maus-weg #ring { opacity: 0; }
+    .maus #zeiger { display: block; }
+    #zeiger.link svg { transform: scale(1.4) rotate(-14deg); }
+    #zeiger.klick svg { transform: scale(.8); }
+    .maus-weg #zeiger { opacity: 0; }
 
     /* ---------- Menü ---------- */
     nav {
@@ -148,9 +142,11 @@
     .leiste input { width: 110px; accent-color: #2ecc71; }
     .leiste output { margin-left: auto; font-variant-numeric: tabular-nums; }
 
-    .koennen { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 30px; font: 400 clamp(24px, 2.9vw, 36px)/1.3 var(--display); letter-spacing: -.02em; }
-    .koennen li { transition: color .25s; }
-    .koennen li:hover { color: var(--accent); }
+    .koennen { margin: 0; }
+    .koennen div { display: flex; flex-wrap: wrap; gap: 4px 26px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .koennen dt { flex: 0 0 100%; color: var(--muted); font-size: 15px; }
+    .koennen dd { margin: 0; font: 400 clamp(22px, 2.3vw, 28px)/1.35 var(--display); letter-spacing: -.015em; transition: color .25s; }
+    .koennen dd:hover { color: var(--accent); }
     .sprache { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
     .sprache b { font: 600 22px/1.3 var(--display); }
     .sprache span { color: var(--muted); }
@@ -230,9 +226,18 @@
 
 <div class="ersatz" aria-hidden="true"></div>
 <canvas id="himmel" aria-hidden="true"></canvas>
-<canvas id="spur" aria-hidden="true"></canvas>
-<div id="ring" aria-hidden="true"></div>
-<div id="zeiger" aria-hidden="true"></div>
+<div id="zeiger" aria-hidden="true">
+  <svg viewBox="0 0 40 40" fill="none">
+    <defs>
+      <linearGradient id="z-kugel" x1="14" y1="11" x2="25" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd6a5"/><stop offset=".45" stop-color="#ff8a5c"/><stop offset="1" stop-color="#b8433f"/></linearGradient>
+    </defs>
+    <g transform="rotate(-22 20 20)">
+      <path d="M4.500 20a15.500 4.600 0 0 1 31 0" stroke="#000" stroke-width="4.500"/><path d="M4.500 20a15.500 4.600 0 0 1 31 0" stroke="#3fbab8" stroke-width="2.200"/>
+      <circle cx="20" cy="20" r="9" fill="url(#z-kugel)" stroke="#000" stroke-width="1.200"/>
+      <path d="M4.500 20a15.500 4.600 0 0 0 31 0" stroke="#000" stroke-width="4.500"/><path d="M4.500 20a15.500 4.600 0 0 0 31 0" stroke="#f4efe8" stroke-width="2.200"/>
+    </g>
+  </svg>
+</div>
 
 <nav aria-label="Hauptmenü">
   <div>
@@ -395,18 +400,18 @@
   </section>
 
   <!-- ===== ZERTIFIKATE =====
-       Kurs fertig? Zeile in eine neue Gruppe "Abgeschlossen" verschieben und den Titel verlinken:
+       Kurs fertig? Zeile in die Gruppe "Abgeschlossen" verschieben und den Titel verlinken:
        <div class="sprache"><b><a href="LINK">Titel</a></b><span>Anbieter</span></div> -->
   <section id="zertifikate">
     <h2>Zertifikate</h2>
+    <h3 class="gruppe">Abgeschlossen</h3>
+    <div class="sprache"><b>IBM Z Xplore – Advanced</b><span>IBM, Credly</span></div>
+    <div class="sprache"><b>IBM Z Xplore – Concepts</b><span>IBM, Credly</span></div>
     <h3 class="gruppe">Aktuell in Arbeit</h3>
     <div class="sprache"><b>PostgreSQL Essential Training</b><span>LinkedIn Learning</span></div>
     <div class="sprache"><b>Foundations: Data, Data, Everywhere</b><span>Google, Coursera</span></div>
     <div class="sprache"><b>Foundations of Business Analysis</b><span>SAP, Coursera</span></div>
     <div class="sprache"><b>Fundamentals of Building AI Agents</b><span>IBM, Coursera</span></div>
-    <h3 class="gruppe">Als Nächstes geplant</h3>
-    <div class="sprache"><b>AI Fundamentals</b><span>Google, Coursera</span></div>
-    <div class="sprache"><b>Foundations of Data Science</b><span>Google, Coursera</span></div>
   </section>
 
   <!-- ===== BILDUNG ===== -->
@@ -425,10 +430,13 @@
   <!-- ===== IT-KENNTNISSE ===== -->
   <section id="kenntnisse">
     <h2>IT-Kenntnisse</h2>
-    <ul class="koennen">
-      <li>Java</li><li>JavaFX</li><li>SQL</li><li>PostgreSQL</li><li>HTML</li><li>CSS</li>
-      <li>Git</li><li>GitHub</li><li>Docker</li><li>Projektmanagement</li><li>LLM</li>
-    </ul>
+    <dl class="koennen">
+      <div><dt>Programmierung</dt><dd>Java</dd><dd>JavaScript</dd><dd>TypeScript</dd><dd>HTML</dd><dd>CSS</dd></div>
+      <div><dt>Frameworks und Bibliotheken</dt><dd>React</dd><dd>Next.js</dd><dd>Node.js</dd><dd>Tailwind CSS</dd><dd>JavaFX</dd></div>
+      <div><dt>Datenbanken</dt><dd>SQL</dd><dd>PostgreSQL</dd><dd>Prisma</dd></div>
+      <div><dt>Werkzeuge</dt><dd>Git</dd><dd>GitHub</dd><dd>Docker</dd></div>
+      <div><dt>Projektmanagement</dt><dd>Agiles Arbeiten</dd><dd>Jira</dd></div>
+    </dl>
   </section>
 
   <section id="sprachen">
@@ -632,7 +640,7 @@ void main(){
   himmel.addEventListener("webglcontextlost", () => { u = null; himmel.style.display = "none"; root.classList.remove("gl"); });
 
   const kontakt = document.getElementById("kontakt");
-  const maus = { x: innerWidth * .7, y: innerHeight * .5, da: false, zuletzt: -1e9 };
+  const maus = { x: innerWidth * .7, y: innerHeight * .5, da: false };
   let W, H, sanftX = 0, sanftY = 0, lauf = scrollY;
 
   function groesse() {
@@ -641,7 +649,6 @@ void main(){
       himmel.width = Math.round(W * qualitaet); himmel.height = Math.round(H * qualitaet);
       gl.viewport(0, 0, himmel.width, himmel.height);
     }
-    spur.width = W * spurDpr; spur.height = H * spurDpr;
   }
 
   function planet(sek) {
@@ -673,65 +680,23 @@ void main(){
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  /* ---------- Lichtfäden, die der Maus folgen ---------- */
-  const spur = document.getElementById("spur"), ctx = spur.getContext("2d");
-  const spurDpr = Math.min(devicePixelRatio || 1, 2);
-  const FARBEN = ["255,138,92", "255,214,165", "63,186,184", "214,72,98"];
-  const FAEDEN = 16, PUNKTE = 42;
-  const faeden = Array.from({ length: FAEDEN }, (_, i) => ({
-    feder: .32 + i / FAEDEN * .16 + Math.random() * .02,
-    reib: .52 + Math.random() * .035,
-    farbe: FARBEN[i % FARBEN.length],
-    pkt: Array.from({ length: PUNKTE }, () => ({ x: maus.x, y: maus.y, vx: 0, vy: 0 }))
-  }));
-  function fadenSchritt() {
-    for (const f of faeden) {
-      let k = f.feder, vor = null;
-      for (const n of f.pkt) {
-        const zx = vor ? vor.x : maus.x, zy = vor ? vor.y : maus.y;
-        n.vx += (zx - n.x) * k; n.vy += (zy - n.y) * k;
-        if (vor) { n.vx += vor.vx * .25; n.vy += vor.vy * .25; }
-        n.vx *= f.reib; n.vy *= f.reib;
-        n.x += n.vx; n.y += n.vy;
-        k *= .98; vor = n;
-      }
-    }
-  }
-  let sichtbar = 0;
-  function fadenBild() {
-    ctx.setTransform(spurDpr, 0, 0, spurDpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    if (sichtbar < .01) return;
-    ctx.globalCompositeOperation = "lighter"; ctx.lineWidth = 1.3; ctx.lineCap = "round";
-    for (const f of faeden) {
-      const p = f.pkt;
-      ctx.strokeStyle = `rgba(${f.farbe},${.34 * sichtbar})`;
-      ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y);
-      for (let i = 1; i < PUNKTE - 1; i++) ctx.quadraticCurveTo(p[i].x, p[i].y, (p[i].x + p[i + 1].x) / 2, (p[i].y + p[i + 1].y) / 2);
-      ctx.stroke();
-    }
-  }
-
   /* ---------- Mauszeiger ---------- */
-  const zeiger = document.getElementById("zeiger"), ring = document.getElementById("ring");
-  const rp = { x: maus.x, y: maus.y };
+  const zeiger = document.getElementById("zeiger");
   if (feineMaus) {
     addEventListener("pointermove", e => {
       if (e.pointerType !== "mouse") return;
       if (!maus.da) {
         maus.da = true;
-        rp.x = e.clientX; rp.y = e.clientY;
-        faeden.forEach(f => f.pkt.forEach(n => { n.x = e.clientX; n.y = e.clientY; }));
         if (!ruhig) root.classList.add("maus");
       }
-      maus.x = e.clientX; maus.y = e.clientY; maus.zuletzt = performance.now();
+      maus.x = e.clientX; maus.y = e.clientY;
       root.classList.remove("maus-weg");
       zeiger.style.transform = `translate(${maus.x}px,${maus.y}px)`;
-      ring.classList.toggle("link", !!e.target.closest?.("a, button, input"));
+      zeiger.classList.toggle("link", !!e.target.closest?.("a, button, input"));
       if (e.target.closest?.("video")) root.classList.add("maus-weg");        // im Video gilt der normale Mauszeiger
     }, { passive: true });
-    addEventListener("pointerdown", () => ring.classList.add("klick"));
-    addEventListener("pointerup", () => ring.classList.remove("klick"));
+    addEventListener("pointerdown", () => zeiger.classList.add("klick"));
+    addEventListener("pointerup", () => zeiger.classList.remove("klick"));
     root.addEventListener("mouseleave", () => root.classList.add("maus-weg"));
   }
 
@@ -750,12 +715,9 @@ void main(){
     rest = Math.min(rest + dt, 50);
     while (rest >= 16.6) {                         // feste Schritte: gleiches Tempo auf 60- und 144-Hz-Monitoren
       rest -= 16.6;
-      if (maus.da) fadenSchritt();
-      rp.x += (maus.x - rp.x) * .17; rp.y += (maus.y - rp.y) * .17;
       lauf += (scrollY - lauf) * .11;
       sanftX += ((maus.da ? maus.x / W * 2 - 1 : 0) - sanftX) * .045;
       sanftY += ((maus.da ? maus.y / H * 2 - 1 : 0) - sanftY) * .045;
-      sichtbar += ((jetzt - maus.zuletzt < 1400 ? 1 : 0) - sichtbar) * .05;
     }
     // zu langsam? Dann den Planeten etwas gröber zeichnen
     // (bringt das nichts, liegt es nicht am Planeten und die volle Schärfe kommt zurück)
@@ -769,7 +731,6 @@ void main(){
       }
     }
     planet((jetzt - t0) / 1000);
-    if (maus.da) { fadenBild(); ring.style.transform = `translate(${rp.x}px,${rp.y}px)`; }
     requestAnimationFrame(bild);
   }
   requestAnimationFrame(bild);
