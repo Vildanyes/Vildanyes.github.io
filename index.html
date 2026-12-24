@@ -36,8 +36,9 @@
     ::selection { background: var(--accent); color: #000; }
 
     /* ---------- Hintergrund ---------- */
-    #himmel { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #himmel, #spur { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #himmel { z-index: -2; }
+    #spur { z-index: -1; }
     /* Ersatz-Planet, falls WebGL oder JavaScript nicht läuft */
     .ersatz {
       position: absolute; z-index: -3; top: 48vh; right: -18vw; width: 70vw; max-width: 620px; aspect-ratio: 1;
@@ -45,15 +46,6 @@
       background: radial-gradient(circle at 68% 28%, #ffe2bd, #ff8a5c 22%, #2fa9a6 48%, #0b3552 68%, #000 86%);
     }
     .gl .ersatz { display: none; }
-
-    /* ---------- Eigener Mauszeiger ---------- */
-    #zeiger { display: none; position: fixed; left: 0; top: 0; z-index: 50; width: 40px; height: 40px; margin: -20px 0 0 -20px; pointer-events: none; }
-    #zeiger svg { display: block; width: 100%; height: 100%; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
-    .maus, .maus * { cursor: none !important; }
-    .maus #zeiger { display: block; }
-    #zeiger.link svg { transform: scale(1.4) rotate(-14deg); }
-    #zeiger.klick svg { transform: scale(.8); }
-    .maus-weg #zeiger { opacity: 0; }
 
     /* ---------- Menü ---------- */
     nav {
@@ -122,7 +114,6 @@
     .projekt figcaption { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 10px; }
     .demo { display: block; width: 100%; height: auto; border-radius: 14px; background: #111; outline: 1px solid var(--line); }
     .handy .demo { border-radius: 20px; }
-    .maus .demo { cursor: auto !important; }
     .technik { margin: 24px 0 0; font-size: 15px; line-height: 1.5; }
     .projekt > div > .technik:first-child { margin-top: 0; }
     .technik div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 5px 0; }
@@ -226,27 +217,16 @@
 
 <div class="ersatz" aria-hidden="true"></div>
 <canvas id="himmel" aria-hidden="true"></canvas>
-<div id="zeiger" aria-hidden="true">
-  <svg viewBox="0 0 40 40" fill="none">
-    <defs>
-      <linearGradient id="z-kugel" x1="14" y1="11" x2="25" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd6a5"/><stop offset=".45" stop-color="#ff8a5c"/><stop offset="1" stop-color="#b8433f"/></linearGradient>
-    </defs>
-    <g transform="rotate(-22 20 20)">
-      <path d="M4.500 20a15.500 4.600 0 0 1 31 0" stroke="#000" stroke-width="4.500"/><path d="M4.500 20a15.500 4.600 0 0 1 31 0" stroke="#3fbab8" stroke-width="2.200"/>
-      <circle cx="20" cy="20" r="9" fill="url(#z-kugel)" stroke="#000" stroke-width="1.200"/>
-      <path d="M4.500 20a15.500 4.600 0 0 0 31 0" stroke="#000" stroke-width="4.500"/><path d="M4.500 20a15.500 4.600 0 0 0 31 0" stroke="#f4efe8" stroke-width="2.200"/>
-    </g>
-  </svg>
-</div>
+<canvas id="spur" aria-hidden="true"></canvas>
 
 <nav aria-label="Hauptmenü">
   <div>
     <a href="#ueber-mich">Über mich</a>
-    <a href="#erfahrung">Erfahrung</a>
     <a href="#projekte">Projekte</a>
     <a href="#zertifikate">Zertifikate</a>
-    <a href="#bildung">Bildung</a>
     <a href="#kenntnisse">IT-Kenntnisse</a>
+    <a href="#bildung">Bildung</a>
+    <a href="#erfahrung">Erfahrung</a>
     <a href="#kontakt">Kontakt</a>
   </div>
 </nav>
@@ -264,46 +244,6 @@
       <!-- <a class="knopf" href="https://www.linkedin.com/in/DEIN-NAME" target="_blank" rel="noopener">LinkedIn</a> -->
     </div>
   </header>
-
-  <!-- ===== ERFAHRUNG ===== -->
-  <section id="erfahrung">
-    <h2>Berufliche Erfahrung</h2>
-    <div class="eintrag">
-      <div class="datum">09/2024 – heute</div>
-      <div>
-        <h3>Prüfungskoordination (Minijob)</h3>
-        <p>Akademisches Bildungs-Center</p>
-        <ul><li>Koordination und Beaufsichtigung von Prüfungen: Zeitpläne, Räume, Teilnehmende und Abläufe</li></ul>
-      </div>
-    </div>
-    <div class="eintrag">
-      <div class="datum">2022 – heute</div>
-      <div>
-        <h3>Nachhilfelehrerin</h3>
-        <ul><li>Mathematik, Physik und Deutsch</li></ul>
-      </div>
-    </div>
-    <div class="eintrag">
-      <div class="datum">09/2023 – 08/2024</div>
-      <div><h3>Freiwilliges Soziales Jahr (FSJ)</h3></div>
-    </div>
-  </section>
-
-  <section id="ehrenamt">
-    <h2>Ehrenamt</h2>
-    <div class="eintrag">
-      <div class="datum">04/2026 – heute</div>
-      <div>
-        <h3>Mikroprojekt&shy;koordination „Junge Frauen im Dialog“</h3>
-        <p>Mainz Kultur und Dialog e.V., Mainz</p>
-        <ul>
-          <li>Planung und Durchführung interkultureller und interreligiöser Veranstaltungen</li>
-          <li>Organisation monatlicher Dialogveranstaltungen</li>
-          <li>Netzwerkaufbau mit sozialen und interkulturellen Einrichtungen</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
   <!-- ===== PROJEKTE ===== Neues Projekt: einen ganzen Block <article ...>...</article> kopieren und anpassen. -->
   <section id="projekte">
@@ -414,6 +354,18 @@
     <div class="sprache"><b>Fundamentals of Building AI Agents</b><span>IBM, Coursera</span></div>
   </section>
 
+  <!-- ===== IT-KENNTNISSE ===== -->
+  <section id="kenntnisse">
+    <h2>IT-Kenntnisse</h2>
+    <dl class="koennen">
+      <div><dt>Programmierung</dt><dd>Java</dd><dd>JavaScript</dd><dd>TypeScript</dd><dd>HTML</dd><dd>CSS</dd></div>
+      <div><dt>Frameworks und Bibliotheken</dt><dd>React</dd><dd>Next.js</dd><dd>Node.js</dd><dd>Tailwind CSS</dd><dd>JavaFX</dd></div>
+      <div><dt>Datenbanken</dt><dd>SQL</dd><dd>PostgreSQL</dd><dd>Prisma</dd></div>
+      <div><dt>Werkzeuge</dt><dd>Git</dd><dd>GitHub</dd><dd>Docker</dd></div>
+      <div><dt>Projektmanagement</dt><dd>Agiles Arbeiten</dd><dd>Jira</dd></div>
+    </dl>
+  </section>
+
   <!-- ===== BILDUNG ===== -->
   <section id="bildung">
     <h2>Bildung</h2>
@@ -427,16 +379,44 @@
     </div>
   </section>
 
-  <!-- ===== IT-KENNTNISSE ===== -->
-  <section id="kenntnisse">
-    <h2>IT-Kenntnisse</h2>
-    <dl class="koennen">
-      <div><dt>Programmierung</dt><dd>Java</dd><dd>JavaScript</dd><dd>TypeScript</dd><dd>HTML</dd><dd>CSS</dd></div>
-      <div><dt>Frameworks und Bibliotheken</dt><dd>React</dd><dd>Next.js</dd><dd>Node.js</dd><dd>Tailwind CSS</dd><dd>JavaFX</dd></div>
-      <div><dt>Datenbanken</dt><dd>SQL</dd><dd>PostgreSQL</dd><dd>Prisma</dd></div>
-      <div><dt>Werkzeuge</dt><dd>Git</dd><dd>GitHub</dd><dd>Docker</dd></div>
-      <div><dt>Projektmanagement</dt><dd>Agiles Arbeiten</dd><dd>Jira</dd></div>
-    </dl>
+  <!-- ===== ERFAHRUNG ===== -->
+  <section id="erfahrung">
+    <h2>Berufliche Erfahrung</h2>
+    <div class="eintrag">
+      <div class="datum">09/2024 – heute</div>
+      <div>
+        <h3>Prüfungskoordination (Minijob)</h3>
+        <p>Akademisches Bildungs-Center</p>
+        <ul><li>Koordination und Beaufsichtigung von Prüfungen: Zeitpläne, Räume, Teilnehmende und Abläufe</li></ul>
+      </div>
+    </div>
+    <div class="eintrag">
+      <div class="datum">2022 – heute</div>
+      <div>
+        <h3>Nachhilfelehrerin</h3>
+        <ul><li>Mathematik, Physik und Deutsch</li></ul>
+      </div>
+    </div>
+    <div class="eintrag">
+      <div class="datum">09/2023 – 08/2024</div>
+      <div><h3>Freiwilliges Soziales Jahr (FSJ)</h3></div>
+    </div>
+  </section>
+
+  <section id="ehrenamt">
+    <h2>Ehrenamt</h2>
+    <div class="eintrag">
+      <div class="datum">04/2026 – heute</div>
+      <div>
+        <h3>Mikroprojekt&shy;koordination „Junge Frauen im Dialog“</h3>
+        <p>Mainz Kultur und Dialog e.V., Mainz</p>
+        <ul>
+          <li>Planung und Durchführung interkultureller und interreligiöser Veranstaltungen</li>
+          <li>Organisation monatlicher Dialogveranstaltungen</li>
+          <li>Netzwerkaufbau mit sozialen und interkulturellen Einrichtungen</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="sprachen">
@@ -680,24 +660,34 @@ void main(){
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  /* ---------- Mauszeiger ---------- */
-  const zeiger = document.getElementById("zeiger");
-  if (feineMaus) {
-    addEventListener("pointermove", e => {
-      if (e.pointerType !== "mouse") return;
-      if (!maus.da) {
-        maus.da = true;
-        if (!ruhig) root.classList.add("maus");
+  /* ---------- Kleine Farbspur hinter der Maus ---------- */
+  const spur = document.getElementById("spur"), ctx = spur.getContext("2d");
+  const FARBEN = ["255,138,92", "255,214,165", "63,186,184", "214,72,98"], DAUER = 650;   // Millisekunden bis zum Verblassen
+  let tupfer = [], strecke = 0, farbe = 0;
+  if (feineMaus) addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    if (maus.da && !ruhig) {
+      strecke += Math.hypot(e.clientX - maus.x, e.clientY - maus.y);
+      if (strecke > 16) {
+        strecke = 0;
+        tupfer.push({ x: e.clientX + (Math.random() - .5) * 10, y: e.clientY + (Math.random() - .5) * 10, r: 2 + Math.random() * 2.5, f: FARBEN[farbe++ % FARBEN.length], t: performance.now() });
+        if (tupfer.length > 60) tupfer.shift();
       }
-      maus.x = e.clientX; maus.y = e.clientY;
-      root.classList.remove("maus-weg");
-      zeiger.style.transform = `translate(${maus.x}px,${maus.y}px)`;
-      zeiger.classList.toggle("link", !!e.target.closest?.("a, button, input"));
-      if (e.target.closest?.("video")) root.classList.add("maus-weg");        // im Video gilt der normale Mauszeiger
-    }, { passive: true });
-    addEventListener("pointerdown", () => zeiger.classList.add("klick"));
-    addEventListener("pointerup", () => zeiger.classList.remove("klick"));
-    root.addEventListener("mouseleave", () => root.classList.add("maus-weg"));
+    }
+    maus.da = true; maus.x = e.clientX; maus.y = e.clientY;
+  }, { passive: true });
+  function spurBild(jetzt) {
+    if (!tupfer.length) return;
+    const d = Math.min(devicePixelRatio || 1, 2);
+    if (spur.width !== Math.round(W * d) || spur.height !== Math.round(H * d)) { spur.width = Math.round(W * d); spur.height = Math.round(H * d); }
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    tupfer = tupfer.filter(p => jetzt - p.t < DAUER);
+    for (const p of tupfer) {
+      const rest = 1 - Math.max(0, jetzt - p.t) / DAUER;
+      ctx.fillStyle = `rgba(${p.f},${.6 * rest})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (.5 + rest / 2), 0, 7); ctx.fill();
+    }
   }
 
   /* ---------- Hauptschleife ---------- */
@@ -731,6 +721,7 @@ void main(){
       }
     }
     planet((jetzt - t0) / 1000);
+    spurBild(jetzt);
     requestAnimationFrame(bild);
   }
   requestAnimationFrame(bild);
