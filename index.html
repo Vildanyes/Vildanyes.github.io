@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vildan Nur Yesildal</title>
-  <meta name="description" content="Vildan Nur Yesildal, Studentin der Applied Computer Sciences an der Hochschule Mainz. Lebenslauf, Projekte und Zertifikate.">
-  <meta property="og:title" content="Vildan Nur Yesildal">
+  <title>Vildan Yesildal</title>
+  <meta name="description" content="Vildan Yesildal, Studentin der Applied Computer Sciences an der Hochschule Mainz. Lebenslauf, Projekte und Zertifikate.">
+  <meta property="og:title" content="Vildan Yesildal">
   <meta property="og:description" content="Applied Computer Sciences, Hochschule Mainz. Lebenslauf, Projekte und Zertifikate.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%232fa9a6'/%3E%3Cpath d='M16 5a11 11 0 0 1 0 22a16 16 0 0 0 0-22' fill='%23ff8a5c'/%3E%3C/svg%3E">
@@ -154,6 +154,10 @@
     .sprache { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
     .sprache b { font: 600 22px/1.3 var(--display); }
     .sprache span { color: var(--muted); }
+    #zertifikate .gruppe:not(h2 + *) { margin-top: 44px; }
+    #zertifikate .sprache { align-items: baseline; }
+    #zertifikate .sprache span { flex: none; font-size: 15px; }
+    @media (max-width: 700px) { #zertifikate .sprache { flex-direction: column; gap: 2px; } }
 
     /* Schluss: der Planet geht am unteren Rand auf */
     .schluss { max-width: none; min-height: 100vh; min-height: 100svh; padding: 110px 0 32vh; text-align: center; scroll-margin-top: 0; }
@@ -175,6 +179,47 @@
       .handy figure { width: 232px; }
       nav div { gap: 22px; }
     }
+    /* ---------- Chatbot ---------- */
+    #chat-auf {
+      position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 20;
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 0; border-radius: 99px;
+      font: 700 16px/1.2 var(--body); color: #000; background: var(--accent); transition: background .25s;
+    }
+    #chat-auf:hover { background: var(--text); }
+    #chat-auf svg { width: 20px; height: 20px; }
+    #chat {
+      position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 21;
+      width: min(400px, calc(100vw - 32px)); height: min(600px, calc(100dvh - 32px));
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #0d0d0f; border: 1px solid rgba(244, 239, 232, .26); border-radius: 20px;
+    }
+    #chat[hidden], #chat-auf[hidden] { display: none; }
+    .chat-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 12px 14px 20px; border-bottom: 1px solid var(--line); }
+    .chat-kopf h2 { font: 600 19px/1.3 var(--display); letter-spacing: -.01em; margin: 0; }
+    .chat-kopf button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; color: var(--text); background: none; transition: background .2s; }
+    .chat-kopf button:hover { background: rgba(244, 239, 232, .12); }
+    .chat-kopf svg { width: 20px; height: 20px; }
+    .chat-verlauf { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; }
+    .chat-verlauf p { margin: 0; max-width: 88%; padding: 10px 15px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .chat-verlauf .ki { align-self: flex-start; background: #202024; }
+    .chat-verlauf .ich { align-self: flex-end; background: var(--text); color: #000; }
+    .chat-verlauf .denkt { color: var(--muted); }
+    .chat-fragen { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 6px; }
+    .chat-fragen button { font: 500 15px/1.35 var(--body); text-align: left; color: var(--text); background: none; border: 1px solid rgba(244, 239, 232, .32); border-radius: 18px; padding: 10px 15px; transition: border-color .2s, color .2s; }
+    .chat-fragen button:hover { border-color: var(--accent); color: var(--accent); }
+    #chat form { display: flex; gap: 8px; padding: 12px 12px 8px; border-top: 1px solid var(--line); }
+    #chat form input { flex: 1; min-width: 0; font: 400 16px/1.4 var(--body); color: var(--text); background: #202024; border: 1px solid transparent; border-radius: 99px; padding: 11px 18px; }
+    #chat form input::placeholder { color: var(--muted); }
+    #chat form input:focus { outline: none; border-color: var(--accent); }
+    #chat form button { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; color: #000; background: var(--accent); transition: background .2s; }
+    #chat form button:hover { background: var(--text); }
+    #chat form button:disabled { background: #3a3a40; color: var(--muted); }
+    #chat form svg { width: 20px; height: 20px; }
+    .chat-hinweis { margin: 0; padding: 0 20px 14px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    @media (max-width: 520px) {
+      #chat { inset: auto 0 0 0; width: auto; height: min(640px, 88dvh); border-width: 1px 0 0; border-radius: 20px 20px 0 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition: none !important; }
@@ -205,7 +250,7 @@
 
   <!-- ===== START ===== -->
   <header id="ueber-mich">
-    <h1><span>Vildan Nur</span> <span>Yesildal</span></h1>
+    <h1><span>Vildan</span> <span>Yesildal</span></h1>
     <p class="rolle">Studentin der Applied Computer Sciences <span>Hochschule Mainz</span></p>
     <div class="knoepfe">
       <a class="knopf voll" href="#lebenslauf">Lebenslauf (PDF)</a>
@@ -289,7 +334,7 @@
           <div><dt>Technik</dt><dd>React, Capacitor, IndexedDB, SVG, PWA</dd></div>
           <div><dt>Werkzeuge</dt><dd>Android Studio, Vite, Vitest, Git, GitHub Actions, Claude</dd></div>
         </dl>
-        <p class="links"><a href="https://vildanyes.github.io/dayleaf/" target="_blank" rel="noopener">Im Browser ausprobieren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a href="https://github.com/Vildanyes/dayleaf" target="_blank" rel="noopener">Code auf GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></p>
+        <p class="links"><a href="https://vildanyesildal.com/dayleaf/" target="_blank" rel="noopener">Im Browser ausprobieren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a href="https://github.com/Vildanyes/dayleaf" target="_blank" rel="noopener">Code auf GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></p>
       </div>
       <figure>
         <video class="demo" controls muted playsinline preload="none" width="540" height="1168" poster="demo-dayleaf.jpg" aria-label="Kurze Demo von Dayleaf">
@@ -318,7 +363,7 @@
           <div><dt>Technik</dt><dd>Supabase (PostgreSQL, Anmeldung, Fotospeicher), Leaflet, OpenStreetMap</dd></div>
           <div><dt>Werkzeuge</dt><dd>Git, GitHub Pages, Claude</dd></div>
         </dl>
-        <p class="links"><a href="https://vildanyes.github.io/Fernweh_/" target="_blank" rel="noopener">Website öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a href="https://github.com/Vildanyes/Fernweh_" target="_blank" rel="noopener">Code auf GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></p>
+        <p class="links"><a href="https://vildanyesildal.com/Fernweh_/" target="_blank" rel="noopener">Website öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a href="https://github.com/Vildanyes/Fernweh_" target="_blank" rel="noopener">Code auf GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></p>
       </div>
     </article>
 
@@ -350,10 +395,18 @@
   </section>
 
   <!-- ===== ZERTIFIKATE =====
-       Genauso: Zeile kopieren, bei href="..." den Link oder die PDF-Datei eintragen. -->
+       Kurs fertig? Zeile in eine neue Gruppe "Abgeschlossen" verschieben und den Titel verlinken:
+       <div class="sprache"><b><a href="LINK">Titel</a></b><span>Anbieter</span></div> -->
   <section id="zertifikate">
     <h2>Zertifikate</h2>
-    <a class="ansehen" href="https://github.com/" target="_blank" rel="noopener">Zertifikat ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+    <h3 class="gruppe">Aktuell in Arbeit</h3>
+    <div class="sprache"><b>PostgreSQL Essential Training</b><span>LinkedIn Learning</span></div>
+    <div class="sprache"><b>Foundations: Data, Data, Everywhere</b><span>Google, Coursera</span></div>
+    <div class="sprache"><b>Foundations of Business Analysis</b><span>SAP, Coursera</span></div>
+    <div class="sprache"><b>Fundamentals of Building AI Agents</b><span>IBM, Coursera</span></div>
+    <h3 class="gruppe">Als Nächstes geplant</h3>
+    <div class="sprache"><b>AI Fundamentals</b><span>Google, Coursera</span></div>
+    <div class="sprache"><b>Foundations of Data Science</b><span>Google, Coursera</span></div>
   </section>
 
   <!-- ===== BILDUNG ===== -->
@@ -395,13 +448,38 @@
       <h3>Lebenslauf als PDF</h3>
       <div class="knoepfe">
         <a class="knopf voll" href="lebenslauf.pdf" target="_blank" rel="noopener">Ansehen</a>
-        <a class="knopf" href="lebenslauf.pdf" download="Lebenslauf_Vildan_Nur_Yesildal.pdf">Herunterladen</a>
+        <a class="knopf" href="lebenslauf.pdf" download="Lebenslauf_Vildan_Yesildal.pdf">Herunterladen</a>
       </div>
     </div>
-    <footer>© 2026 Vildan Nur Yesildal</footer>
+    <footer>© 2026 Vildan Yesildal</footer>
   </section>
 
 </main>
+
+<!-- ===== CHATBOT ===== Bleibt unsichtbar, solange unten bei CHAT_URL keine Adresse steht. -->
+<button id="chat-auf" type="button" aria-haspopup="dialog" aria-controls="chat" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>
+  Fragen zu mir?
+</button>
+<div id="chat" role="dialog" aria-labelledby="chat-titel" hidden>
+  <div class="chat-kopf">
+    <h2 id="chat-titel">KI-Assistent</h2>
+    <button type="button" id="chat-zu" aria-label="Chat schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="chat-verlauf" role="log" aria-live="polite" tabindex="0" aria-label="Chatverlauf">
+    <p class="ki">Hallo! Ich beantworte Fragen zu Vildans Studium, Erfahrung und Projekten.</p>
+    <div class="chat-fragen">
+      <button type="button">Welche Projekte gibt es?</button>
+      <button type="button">Welche Erfahrung hat Vildan mit Java?</button>
+      <button type="button">Wie sieht der berufliche Werdegang aus?</button>
+    </div>
+  </div>
+  <form>
+    <input type="text" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Ihre Frage" aria-label="Ihre Frage">
+    <button type="submit" aria-label="Senden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </form>
+  <p class="chat-hinweis">Antworten kommen von einer KI und können falsch sein. Nachrichten werden bei Cloudflare verarbeitet. Bitte nichts Vertrauliches eingeben.</p>
+</div>
 
 <!-- ---------- Planet (WebGL) ---------- -->
 <script id="planet" type="x-shader/x-fragment">
@@ -767,6 +845,71 @@ void main(){
   // außer Sicht pausieren
   if ("IntersectionObserver" in window) new IntersectionObserver(([x]) => { if (!x.isIntersecting && uhr) stopp(); }).observe(feld);
   muster(); zeichne();
+})();
+</script>
+<!-- ---------- Chatbot ---------- -->
+<script>
+(() => {
+  const CHAT_URL = "";   // Adresse des Cloudflare Workers, z. B. "https://portfolio-chat.NAME.workers.dev"
+  if (!CHAT_URL) return;
+
+  const auf = document.getElementById("chat-auf"), chat = document.getElementById("chat");
+  const log = chat.querySelector(".chat-verlauf"), form = chat.querySelector("form");
+  const feld = form.querySelector("input"), senden = form.querySelector("button");
+  const MAIL = "yesildalvildan@gmail.com";
+  let verlauf = [], wartet = false;
+  auf.hidden = false;
+
+  const oeffne = () => { chat.hidden = false; auf.hidden = true; if (matchMedia("(hover: hover)").matches) feld.focus(); else log.focus({ preventScroll: true }); };
+  const schliesse = () => { chat.hidden = true; auf.hidden = false; auf.focus({ preventScroll: true }); };
+  auf.addEventListener("click", oeffne);
+  document.getElementById("chat-zu").addEventListener("click", schliesse);
+  chat.addEventListener("keydown", e => { if (e.key === "Escape") schliesse(); });
+
+  // Antworten nur als Text einfügen, nie als HTML. Links nur zu bekannten Zielen.
+  function blase(text, klasse) {
+    const p = document.createElement("p");
+    p.className = klasse;
+    const muster = /(yesildalvildan@gmail\.com|https:\/\/(?:vildanyesildal\.com|github\.com\/Vildanyes)(?:\/[\w\-\/]*)?)/g;
+    text.split(muster).forEach((teil, i) => {
+      if (i % 2 === 0) return p.append(teil);
+      const a = document.createElement("a");
+      a.textContent = teil;
+      if (teil === MAIL) a.href = "mailto:" + teil; else { a.href = teil; a.target = "_blank"; a.rel = "noopener"; }
+      p.append(a);
+    });
+    log.append(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  }
+
+  async function frage(text) {
+    text = text.trim();
+    if (!text || wartet) return;
+    wartet = senden.disabled = true;
+    chat.querySelector(".chat-fragen")?.remove();
+    blase(text, "ich");
+    const denkt = blase("Antwort wird geschrieben …", "ki denkt");
+    const anfrage = [...verlauf, { role: "user", content: text }].slice(-7);
+    let ergebnis = "", ok = false;
+    try {
+      const r = await fetch(CHAT_URL, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: anfrage }), signal: AbortSignal.timeout(40000)
+      });
+      if (r.status === 429) ergebnis = "Das waren viele Fragen auf einmal. Bitte versuchen Sie es in einer Minute noch einmal.";
+      else {
+        const d = await r.json();
+        if (r.ok && d.reply) { ergebnis = d.reply.replace(/\*\*/g, ""); ok = true; }
+      }
+    } catch {}
+    denkt.remove();
+    blase(ergebnis || "Der Assistent ist gerade nicht erreichbar. Schreiben Sie gern direkt an " + MAIL + ".", "ki");
+    if (ok) verlauf = [...anfrage, { role: "assistant", content: ergebnis }];
+    wartet = senden.disabled = false;
+  }
+  form.addEventListener("submit", e => { e.preventDefault(); if (wartet) return; const t = feld.value; feld.value = ""; frage(t); });
+  chat.querySelectorAll(".chat-fragen button").forEach(b => b.addEventListener("click", () => { log.focus({ preventScroll: true }); frage(b.textContent); }));
 })();
 </script>
 </body>
