@@ -4,514 +4,770 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vildan Nur Yesildal</title>
-  <meta name="description" content="Vildan Nur Yesildal – Studentin der Applied Computer Sciences an der Hochschule Mainz. Lebenslauf, Projekte und Zertifikate.">
+  <meta name="description" content="Vildan Nur Yesildal, Studentin der Applied Computer Sciences an der Hochschule Mainz. Lebenslauf, Projekte und Zertifikate.">
+  <meta property="og:title" content="Vildan Nur Yesildal">
+  <meta property="og:description" content="Applied Computer Sciences, Hochschule Mainz. Lebenslauf, Projekte und Zertifikate.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%232fa9a6'/%3E%3Cpath d='M16 5a11 11 0 0 1 0 22a16 16 0 0 0 0-22' fill='%23ff8a5c'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f7f3ee;
-      --paper-2: #fbf9f6;
-      --ink: #2a2522;
-      --muted: #6e655e;
-      --line: #2a2522;
-      --hair: #d9d1c8;
-      --accent: #5d6b50;        /* gedecktes Olivgrün */
-      --accent-soft: #e9ebe2;
-      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-      --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --frame-x: 22px;
-      --frame-y: 20px;
+      color-scheme: dark;
+      --bg: #000;
+      --text: #f4efe8;
+      --muted: #aaa9ad;
+      --line: rgba(244, 239, 232, .17);
+      --accent: #ff8a5c;
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+      --gutter: clamp(20px, 7vw, 112px);
     }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: var(--bg); -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-weight: 300;
-      font-size: 16.5px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
+      margin: 0; color: var(--text);
+      font: 400 17px/1.6 var(--body);
+      overflow-x: hidden;
     }
     a { color: inherit; }
-    ::selection { background: var(--accent-soft); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    ::selection { background: var(--accent); color: #000; }
 
-    /* ---------- Doppelter Rahmen ---------- */
-    .frame { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
-    .frame::before, .frame::after {
-      content: ""; position: absolute; border: 1px solid var(--line);
+    /* ---------- Hintergrund ---------- */
+    #himmel, #spur { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #himmel { z-index: -2; }
+    #spur { z-index: -1; }
+    /* Ersatz-Planet, falls WebGL oder JavaScript nicht läuft */
+    .ersatz {
+      position: absolute; z-index: -3; top: 48vh; right: -18vw; width: 70vw; max-width: 620px; aspect-ratio: 1;
+      border-radius: 50%; opacity: .75;
+      background: radial-gradient(circle at 68% 28%, #ffe2bd, #ff8a5c 22%, #2fa9a6 48%, #0b3552 68%, #000 86%);
     }
-    .frame::before { top: var(--frame-y); bottom: calc(var(--frame-y) + 10px); left: calc(var(--frame-x) + 10px); right: var(--frame-x); }
-    .frame::after  { top: calc(var(--frame-y) + 10px); bottom: var(--frame-y); left: var(--frame-x); right: calc(var(--frame-x) + 10px); }
+    .gl .ersatz { display: none; }
 
-    /* Papierstreifen oben/unten, damit Inhalt nicht über den Rahmen hinaus sichtbar ist */
-    .mask { position: fixed; left: 0; right: 0; z-index: 4; background: var(--paper); pointer-events: none; }
-    .mask.top { top: 0; height: calc(var(--frame-y) + 11px); }
-    .mask.bottom { bottom: 0; height: calc(var(--frame-y) + 11px); }
-
-    /* ---------- Blumen ---------- */
-    .flora {
-      position: fixed; z-index: 6; pointer-events: none;
-      transform-origin: 50% 100%;
-      will-change: transform;
+    /* ---------- Eigener Mauszeiger ---------- */
+    #zeiger, #ring { display: none; position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; border-radius: 50%; }
+    .maus, .maus * { cursor: none !important; }
+    .maus #zeiger, .maus #ring { display: block; }
+    #zeiger { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--text); box-shadow: 0 0 14px 2px rgba(255, 138, 92, .75); }
+    #ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+    #ring::before {
+      content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(244, 239, 232, .55);
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1), background .3s, border-color .3s;
     }
-    .flora svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .flora .gap { position: absolute; background: var(--paper); }
-    .flora path, .flora line, .flora circle {
-      fill: var(--paper); stroke: var(--line); stroke-width: 1.25;
-      stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;
-    }
-    .flora .stroke-only { fill: none; }
-    .flora circle { fill: var(--line); stroke: none; }
+    #ring.link::before { transform: scale(1.75); border-color: var(--accent); background: rgba(255, 138, 92, .14); }
+    #ring.klick::before { transform: scale(.7); }
+    .maus-weg #zeiger, .maus-weg #ring { opacity: 0; }
 
-    .flora-left  { left: 0; bottom: 7vh; width: var(--flora-w); }
-    .flora-left .gap { left: calc(var(--frame-x) - 6px); width: 24px; top: 14%; bottom: -2px; }
-    .flora-right { right: 0; top: 6vh; width: calc(var(--flora-w) * .68); transform-origin: 50% 0%; }
-    .flora-right .gap { right: calc(var(--frame-x) - 6px); width: 24px; top: 0; bottom: 18%; }
-    .flora-right svg { transform: scale(-1, -1); }
-
-    /* ---------- Layout ---------- */
-    /* Seitenabstand immer breiter als die Blume, damit kein Inhalt sie verdeckt */
-    .page { position: relative; z-index: 1; padding: 0 calc(var(--flora-w) + 8px); }
-    main { max-width: 760px; margin: 0 auto; padding-bottom: 80px; }
-
+    /* ---------- Menü ---------- */
     nav {
-      position: sticky; top: calc(var(--frame-y) + 11px); z-index: 4;
-      margin: calc(var(--frame-y) + 11px) auto 0; max-width: 760px;
-      background: var(--paper);
+      position: fixed; inset: 0 0 auto 0; z-index: 10;
+      background: linear-gradient(#000 45%, transparent);
+      padding-bottom: 18px;
     }
-    nav .inner {
-      display: flex; justify-content: center; gap: 26px; padding: 14px 4px;
-      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
-      font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase;
-      border-bottom: 1px solid var(--hair);
+    nav div {
+      display: flex; gap: clamp(18px, 2.6vw, 38px); padding: 20px var(--gutter) 8px;
+      overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-size: 15px;
     }
-    nav a {
-      text-decoration: none; color: var(--muted); font-weight: 400;
-      display: inline-flex; flex-direction: column; align-items: center;
-      transition: color .25s;
+    nav div::-webkit-scrollbar { display: none; }
+    nav a { color: var(--muted); text-decoration: none; padding: 6px 0; display: inline-flex; flex-direction: column; transition: color .25s; }
+    nav a::after { content: attr(data-label); font-weight: 700; height: 0; overflow: hidden; visibility: hidden; }
+    nav a:hover { color: var(--text); }
+    nav a.active { color: #fff; font-weight: 700; }
+
+    /* ---------- Start ---------- */
+    main { padding: 0 var(--gutter); }
+    header { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 96px 0 64px; }
+    h1 {
+      font: 600 clamp(52px, 9.2vw, 136px)/.93 var(--display);
+      letter-spacing: -.035em; margin: 0 0 28px; text-wrap: balance;
     }
-    /* reserviert die Breite der fetten Schrift, damit das Menü nicht springt */
-    nav a::after { content: attr(data-label); font-weight: 600; height: 0; overflow: hidden; visibility: hidden; }
-    nav a:hover { color: var(--ink); }
-    nav a.active { color: #000; font-weight: 600; }
-
-    /* Hero */
-    .hero { text-align: center; padding: 84px 0 40px; }
-    .hero .eyebrow { font-size: 12.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
-    .hero h1 {
-      font-family: var(--serif); font-weight: 400;
-      font-size: clamp(40px, 8vw, 68px); line-height: 1.05; margin: 0 0 14px; letter-spacing: .01em;
+    h1 span { display: block; }
+    .rolle { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.45; margin: 0 0 36px; max-width: 26em; }
+    .rolle span { display: block; color: var(--muted); }
+    .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+    .knopf {
+      display: inline-block; padding: 13px 24px; border-radius: 99px; text-decoration: none; font-weight: 500; white-space: nowrap;
+      border: 1px solid rgba(244, 239, 232, .4); background: rgba(0, 0, 0, .45); transition: background .25s, color .25s, border-color .25s;
     }
-    .hero .role { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--muted); margin: 0 0 28px; }
-    .hero .about { max-width: 560px; margin: 0 auto 32px; }
-    .ornament { display: block; margin: 0 auto 26px; width: 120px; height: 20px; }
-    .ornament path { fill: none; stroke: var(--line); stroke-width: 1; }
+    .knopf.voll { background: var(--text); color: #000; border-color: var(--text); }
+    .knopf:hover { background: var(--accent); border-color: var(--accent); color: #000; }
 
-    .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 24px; text-decoration: none;
-      font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 400;
-      border: 1px solid var(--ink); transition: background .25s, color .25s;
+    /* ---------- Abschnitte ---------- */
+    section { max-width: 700px; padding: 76px 0; scroll-margin-top: 24px; }
+    h2 { font: 600 clamp(34px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: -.025em; margin: 0 0 30px; }
+    .eintrag { display: grid; grid-template-columns: 160px 1fr; gap: 4px 28px; padding: 24px 0; border-top: 1px solid var(--line); }
+    .datum { color: var(--muted); font-size: 15px; padding-top: 4px; font-variant-numeric: tabular-nums; }
+    h3 { font: 600 22px/1.3 var(--display); letter-spacing: -.01em; margin: 0; overflow-wrap: break-word; hyphens: auto; }
+    .eintrag p { margin: 2px 0 0; color: var(--accent); }
+    .eintrag ul { margin: 10px 0 0; padding: 0 0 0 18px; }
+    .eintrag li { margin: 4px 0; }
+    .eintrag li::marker { color: var(--muted); }
+
+    /* Projekte und Zertifikate */
+    .ansehen {
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      padding: 24px 4px; border-top: 1px solid var(--line); text-decoration: none;
+      font: 600 clamp(22px, 2.4vw, 30px)/1.2 var(--display); letter-spacing: -.015em;
+      transition: padding .35s cubic-bezier(.2, .8, .2, 1), color .25s;
     }
-    .btn.solid { background: var(--ink); color: var(--paper); }
-    .btn.solid:hover { background: var(--accent); border-color: var(--accent); }
-    .btn.line:hover { background: var(--ink); color: var(--paper); }
+    .ansehen svg { width: 26px; height: 26px; flex: none; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+    .ansehen:hover { padding-left: 18px; color: var(--accent); }
+    .ansehen:hover svg { transform: translate(4px, -4px); }
 
-    /* Sections */
-    section { margin-top: 76px; scroll-margin-top: 90px; }
-    .sec-head { display: flex; align-items: center; gap: 14px; margin: 0 0 26px; }
-    .sec-head h2 {
-      font-family: var(--serif); font-weight: 500; font-size: 32px; margin: 0; line-height: 1.1;
-    }
-    .sec-head .rule { flex: 1; height: 1px; background: var(--hair); }
-    .sprig { width: 30px; height: 30px; flex: none; }
-    .sprig path { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;
-      stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease; }
-    section.in .sprig path { stroke-dashoffset: 0; }
+    #projekte { max-width: 780px; }
+    .gruppe { font: 500 17px/1.4 var(--body); letter-spacing: 0; color: var(--accent); margin: 64px 0 18px; }
+    h2 + .gruppe { margin-top: 0; }
+    .projekt { border-top: 1px solid var(--line); padding: 32px 0 56px; display: grid; gap: 24px; }
+    .projekt.handy { grid-template-columns: minmax(0, 1fr) 224px; gap: 24px 48px; align-items: start; }
+    h4 { font: 600 clamp(26px, 2.8vw, 34px)/1.15 var(--display); letter-spacing: -.02em; margin: 0 0 12px; }
+    .projekt p { margin: 0; max-width: 62ch; }
+    .projekt figure { margin: 0; min-width: 0; }
+    .projekt figcaption { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 10px; }
+    .demo { display: block; width: 100%; height: auto; border-radius: 14px; background: #111; outline: 1px solid var(--line); }
+    .handy .demo { border-radius: 20px; }
+    .maus .demo { cursor: auto !important; }
+    .technik { margin: 24px 0 0; font-size: 15px; line-height: 1.5; }
+    .projekt > div > .technik:first-child { margin-top: 0; }
+    .technik div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 5px 0; }
+    .technik dt { color: var(--muted); }
+    .technik dd { margin: 0; }
+    .projekt .links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 22px; }
+    .links a { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; text-underline-offset: 5px; text-decoration-color: rgba(244, 239, 232, .4); transition: color .25s; }
+    .links a:hover { color: var(--accent); }
+    .links svg { width: 16px; height: 16px; }
+    /* Game of Life, Farben wie im Original */
+    #leben canvas { display: block; width: 100%; height: auto; border-radius: 14px 14px 0 0; background: #1a1a2e; touch-action: pan-y; }
+    .leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; background: #16213e; border-radius: 0 0 14px 14px; padding: 12px 14px; font-size: 15px; }
+    .leiste button { font: 500 15px/1 var(--body); color: #fff; background: #0f3460; border: 0; border-radius: 8px; padding: 12px 16px; transition: background .2s; }
+    .leiste button:hover { background: #1b4c86; }
+    .leiste [data-tu=start] { min-width: 82px; }
+    .leiste label { display: flex; align-items: center; gap: 10px; }
+    .leiste input { width: 110px; accent-color: #2ecc71; }
+    .leiste output { margin-left: auto; font-variant-numeric: tabular-nums; }
 
-    .sub { font-family: var(--serif); font-size: 22px; font-weight: 500; margin: 40px 0 10px; color: var(--muted); font-style: italic; }
+    .koennen { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 30px; font: 400 clamp(24px, 2.9vw, 36px)/1.3 var(--display); letter-spacing: -.02em; }
+    .koennen li { transition: color .25s; }
+    .koennen li:hover { color: var(--accent); }
+    .sprache { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .sprache b { font: 600 22px/1.3 var(--display); }
+    .sprache span { color: var(--muted); }
 
-    /* Timeline */
-    .entry { display: grid; grid-template-columns: 150px 1fr; gap: 2px 28px; padding: 20px 0; border-top: 1px solid var(--hair); }
-    .entry:last-child { border-bottom: 1px solid var(--hair); }
-    .entry .date { font-size: 13.5px; letter-spacing: .06em; color: var(--muted); padding-top: 5px; font-variant-numeric: tabular-nums; }
-    .entry h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; margin: 0; line-height: 1.25; }
-    .entry .org { margin: 2px 0 0; color: var(--accent); font-size: 15px; }
-    .entry ul { margin: 8px 0 0; padding-left: 0; list-style: none; }
-    .entry li { position: relative; padding-left: 18px; margin: 3px 0; }
-    .entry li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 7px; height: 1px; background: var(--muted); }
+    /* Schluss: der Planet geht am unteren Rand auf */
+    .schluss { max-width: none; min-height: 100vh; min-height: 100svh; padding: 110px 0 32vh; text-align: center; scroll-margin-top: 0; }
+    .schluss h2 { margin-bottom: 12px; }
+    .schluss p { margin: 0 0 10px; }
+    .mail { display: inline-block; font: 600 clamp(21px, 4.4vw, 54px)/1.2 var(--display); letter-spacing: -.03em; text-decoration: none; margin: 12px 0 8px; transition: color .25s; }
+    .mail:hover { color: var(--accent); }
+    .ort { color: var(--muted); }
+    .cv { margin-top: 48px; }
+    .cv h3 { margin-bottom: 16px; }
+    .cv .knoepfe { justify-content: center; }
+    footer { color: var(--muted); font-size: 14px; margin-top: 40px; }
 
-    /* Projects / certificates */
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
-    .card {
-      position: relative; display: flex; flex-direction: column;
-      background: var(--paper-2); border: 1px solid var(--hair);
-      padding: 22px 22px 20px; text-decoration: none;
-      transition: border-color .25s, transform .25s, box-shadow .25s;
-    }
-    .card::after { /* zweite, versetzte Linie wie im Rahmen */
-      content: ""; position: absolute; inset: 5px -5px -5px 5px; border: 1px solid var(--hair);
-      pointer-events: none; transition: border-color .25s;
-    }
-    a.card:hover { transform: translate(-2px, -2px); border-color: var(--ink); }
-    a.card:hover::after { border-color: var(--accent); }
-    .card .kind { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-    .card h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
-    .card p { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
-    .card .go { margin-top: auto; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; }
-    .card .go::after { content: " →"; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
-    .tags li { font-size: 12.5px; padding: 2px 10px; border: 1px solid var(--hair); border-radius: 999px; color: var(--ink); background: var(--paper); }
-    .empty { color: var(--muted); font-style: italic; font-family: var(--serif); font-size: 19px; }
-
-    /* Skills + languages */
-    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
-    .skills li { padding: 6px 16px; border: 1px solid var(--hair); background: var(--paper-2); font-size: 15px; }
-    .lang { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--hair); }
-    .lang:last-child { border-bottom: 1px solid var(--hair); }
-    .lang b { font-family: var(--serif); font-weight: 600; font-size: 20px; }
-    .lang span { color: var(--muted); }
-
-    /* Contact + CV */
-    .contact { text-align: center; }
-    .contact p { margin: 0 0 6px; }
-    .contact .mail { font-family: var(--serif); font-size: 26px; text-decoration: none; border-bottom: 1px solid var(--hair); }
-    .contact .mail:hover { border-color: var(--accent); color: var(--accent); }
-
-    .cv {
-      margin-top: 36px; padding: 36px 24px; text-align: center;
-      background: var(--paper-2); border: 1px solid var(--hair); position: relative;
-    }
-    .cv::after { content: ""; position: absolute; inset: 6px -6px -6px 6px; border: 1px solid var(--hair); pointer-events: none; }
-    .cv h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; margin: 0 0 6px; }
-    .cv p { margin: 0 0 22px; color: var(--muted); }
-
-    footer { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .08em; padding: 10px 0 calc(var(--frame-y) + 40px); }
-
-    /* Reveal */
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-
-    /* ---------- Responsive ---------- */
-    :root { --flora-w: 190px; }
-    @media (max-width: 1180px) {
-      :root { --flora-w: 150px; }
-      nav .inner { gap: 16px; letter-spacing: .1em; font-size: 12px; }
-    }
-    @media (max-width: 980px)  { :root { --flora-w: 120px; } nav .inner { gap: 13px; letter-spacing: .06em; font-size: 11.5px; } }
-    @media (max-width: 640px) {
-      :root { --frame-x: 8px; --frame-y: 8px; --flora-w: 84px; }
-      /* Handy: zu schmal für einen Rand neben der Blume – sie liegt zart hinter dem Text */
-      .page { padding: 0 26px; }
-      .flora { z-index: 0; }
-      .flora-left { opacity: .35; }
-      .flora-right { opacity: .4; }
-      .hero { padding-top: 54px; }
-      .entry { grid-template-columns: 1fr; }
-      .entry .date { padding-top: 0; }
-      nav .inner { justify-content: flex-start; gap: 20px; }
-      section { margin-top: 60px; }
+    @media (max-width: 700px) {
+      header { justify-content: flex-start; padding-top: 118px; }
+      section { padding: 56px 0; }
+      .schluss { padding: 110px 0 34vh; }
+      .eintrag, .projekt.handy { grid-template-columns: minmax(0, 1fr); }
+      .handy figure { width: 232px; }
+      nav div { gap: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .sprig path { stroke-dashoffset: 0; transition: none; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-<div class="mask top" aria-hidden="true"></div>
-<div class="mask bottom" aria-hidden="true"></div>
-<div class="frame" aria-hidden="true"></div>
-<div class="flora flora-left" aria-hidden="true"><div class="gap"></div></div>
-<div class="flora flora-right" aria-hidden="true"><div class="gap"></div></div>
+<div class="ersatz" aria-hidden="true"></div>
+<canvas id="himmel" aria-hidden="true"></canvas>
+<canvas id="spur" aria-hidden="true"></canvas>
+<div id="ring" aria-hidden="true"></div>
+<div id="zeiger" aria-hidden="true"></div>
 
-<div class="page">
-  <nav>
-    <div class="inner">
-      <a href="#ueber-mich">Über mich</a>
-      <a href="#erfahrung">Erfahrung</a>
-      <a href="#projekte">Projekte</a>
-      <a href="#zertifikate">Zertifikate</a>
-      <a href="#bildung">Bildung</a>
-      <a href="#kenntnisse">Kenntnisse</a>
-      <a href="#kontakt">Kontakt</a>
+<nav aria-label="Hauptmenü">
+  <div>
+    <a href="#ueber-mich">Über mich</a>
+    <a href="#erfahrung">Erfahrung</a>
+    <a href="#projekte">Projekte</a>
+    <a href="#zertifikate">Zertifikate</a>
+    <a href="#bildung">Bildung</a>
+    <a href="#kenntnisse">IT-Kenntnisse</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== START ===== -->
+  <header id="ueber-mich">
+    <h1><span>Vildan Nur</span> <span>Yesildal</span></h1>
+    <p class="rolle">Studentin der Applied Computer Sciences <span>Hochschule Mainz</span></p>
+    <div class="knoepfe">
+      <a class="knopf voll" href="#lebenslauf">Lebenslauf (PDF)</a>
+      <a class="knopf" href="mailto:yesildalvildan@gmail.com">Kontakt</a>
+      <!-- <a class="knopf" href="https://github.com/DEIN-NAME" target="_blank" rel="noopener">GitHub</a> -->
+      <!-- <a class="knopf" href="https://www.linkedin.com/in/DEIN-NAME" target="_blank" rel="noopener">LinkedIn</a> -->
     </div>
-  </nav>
+  </header>
 
-  <main>
-
-    <!-- ===== KOPFBEREICH ===== -->
-    <header class="hero reveal" id="ueber-mich">
-      <p class="eyebrow">Portfolio &amp; Lebenslauf</p>
-      <h1>Vildan Nur Yesildal</h1>
-      <p class="role">Studentin der Applied Computer Sciences · Hochschule Mainz</p>
-      <svg class="ornament" viewBox="0 0 120 20" aria-hidden="true">
-        <path d="M2 10 H46 M74 10 H118"/>
-        <path d="M60 3 C55 7 55 13 60 17 C65 13 65 7 60 3 Z M50 10 C54 7 57 8 60 10 C63 8 66 7 70 10"/>
-      </svg>
-      <p class="about">
-        Ich studiere Angewandte Informatik in Mainz und arbeite gerne an Software mit Java, JavaFX und SQL.
-        Neben dem Studium koordiniere ich Prüfungen, gebe Nachhilfe in Mathematik, Physik und Deutsch
-        und organisiere ehrenamtlich interkulturelle Dialogveranstaltungen.
-      </p>
-      <div class="buttons">
-        <a class="btn solid" href="#lebenslauf">Lebenslauf (PDF)</a>
-        <a class="btn line" href="mailto:yesildalvildan@gmail.com">Kontakt</a>
-        <!-- <a class="btn line" href="https://github.com/DEIN-NAME" target="_blank" rel="noopener">GitHub</a> -->
-        <!-- <a class="btn line" href="https://www.linkedin.com/in/DEIN-NAME" target="_blank" rel="noopener">LinkedIn</a> -->
+  <!-- ===== ERFAHRUNG ===== -->
+  <section id="erfahrung">
+    <h2>Berufliche Erfahrung</h2>
+    <div class="eintrag">
+      <div class="datum">09/2024 – heute</div>
+      <div>
+        <h3>Prüfungskoordination (Minijob)</h3>
+        <p>Akademisches Bildungs-Center</p>
+        <ul><li>Koordination und Beaufsichtigung von Prüfungen: Zeitpläne, Räume, Teilnehmende und Abläufe</li></ul>
       </div>
-    </header>
+    </div>
+    <div class="eintrag">
+      <div class="datum">2022 – heute</div>
+      <div>
+        <h3>Nachhilfelehrerin</h3>
+        <ul><li>Mathematik, Physik und Deutsch</li></ul>
+      </div>
+    </div>
+    <div class="eintrag">
+      <div class="datum">09/2023 – 08/2024</div>
+      <div><h3>Freiwilliges Soziales Jahr (FSJ)</h3></div>
+    </div>
+  </section>
 
-    <!-- ===== ERFAHRUNG ===== -->
-    <section id="erfahrung" class="reveal">
-      <div class="sec-head"><svg class="sprig" viewBox="0 0 30 30"><path pathLength="1" d="M4 27 C10 20 16 13 25 4 M11 19 C8 15 8 12 9 9 C12 12 12 16 11 19 M17 13 C20 12 23 12 26 14 C22 16 19 15 17 13 M20 9 C19 6 20 3 22 2 C23 5 22 7 20 9"/></svg><h2>Berufliche Erfahrung</h2><span class="rule"></span></div>
+  <section id="ehrenamt">
+    <h2>Ehrenamt</h2>
+    <div class="eintrag">
+      <div class="datum">04/2026 – heute</div>
+      <div>
+        <h3>Mikroprojekt&shy;koordination „Junge Frauen im Dialog“</h3>
+        <p>Mainz Kultur und Dialog e.V., Mainz</p>
+        <ul>
+          <li>Planung und Durchführung interkultureller und interreligiöser Veranstaltungen</li>
+          <li>Organisation monatlicher Dialogveranstaltungen</li>
+          <li>Netzwerkaufbau mit sozialen und interkulturellen Einrichtungen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-      <div class="entry">
-        <div class="date">09/2024 – heute</div>
-        <div>
-          <h3>Prüfungskoordination (Minijob)</h3>
-          <p class="org">Akademisches Bildungs-Center</p>
-          <ul><li>Koordination und Beaufsichtigung von Prüfungen: Zeitpläne, Räume, Teilnehmende und Abläufe</li></ul>
+  <!-- ===== PROJEKTE ===== Neues Projekt: einen ganzen Block <article ...>...</article> kopieren und anpassen. -->
+  <section id="projekte">
+    <h2>Projekte</h2>
+
+    <h3 class="gruppe">Mobile Apps</h3>
+
+    <article class="projekt handy">
+      <div>
+        <h4>Set Game</h4>
+        <p>Das Kartenspiel SET als Android-App. Gesucht sind drei Karten, die in Anzahl, Form, Farbe und Füllung jeweils alle gleich oder alle verschieden sind. Man spielt allein, auf Wunsch mit Countdown, oder gegen einen Computergegner in drei Schwierigkeitsstufen. Entstanden als Abschlussprojekt im Kurs Mobile Software Development.</p>
+        <dl class="technik">
+          <div><dt>Sprachen</dt><dd>Java, XML</dd></div>
+          <div><dt>Technik</dt><dd>Android SDK, AndroidX, Material Components, RecyclerView</dd></div>
+          <div><dt>Werkzeuge</dt><dd>Android Studio, Gradle, JUnit, Android Emulator</dd></div>
+        </dl>
+        <p class="links"><a href="https://github.com/Vildanyes/SetGame" target="_blank" rel="noopener">Code auf GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></p>
+      </div>
+      <figure>
+        <video class="demo" controls muted playsinline preload="none" width="540" height="1200" poster="demo-set-game.jpg" aria-label="Kurze Demo von Set Game">
+          <source src="demo-set-game.mp4" type="video/mp4">
+        </video>
+        <figcaption>Demo, 24 Sekunden</figcaption>
+      </figure>
+    </article>
+
+    <article class="projekt handy">
+      <div>
+        <h4>Dayleaf</h4>
+        <p>Ein Planer, der aus einer Prüfung oder Abgabe einen Lernplan für jeden Tag macht. Bleibt etwas liegen, verteilt er den Rest auf die verbleibenden Tage. Die Kalenderseiten lassen sich mit Stift, Stickern und Fotos gestalten. Die App läuft offline und ohne Konto, alle Daten bleiben auf dem Gerät.</p>
+        <dl class="technik">
+          <div><dt>Sprachen</dt><dd>TypeScript, HTML, CSS</dd></div>
+          <div><dt>Technik</dt><dd>React, Capacitor, IndexedDB, SVG, PWA</dd></div>
+          <div><dt>Werkzeuge</dt><dd>Android Studio, Vite, Vitest, Git, GitHub Actions, Claude</dd></div>
+        </dl>
+        <p class="links"><a href="https://vildanyes.github.io/dayleaf/" target="_blank" rel="noopener">Im Browser ausprobieren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a href="https://github.com/Vildanyes/dayleaf" target="_blank" rel="noopener">Code auf GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></p>
+      </div>
+      <figure>
+        <video class="demo" controls muted playsinline preload="none" width="540" height="1168" poster="demo-dayleaf.jpg" aria-label="Kurze Demo von Dayleaf">
+          <source src="demo-dayleaf.mp4" type="video/mp4">
+        </video>
+        <figcaption>Demo, 26 Sekunden</figcaption>
+      </figure>
+    </article>
+
+    <h3 class="gruppe">Web und Desktop</h3>
+
+    <article class="projekt">
+      <div>
+        <h4>Fernweh</h4>
+        <p>Eine Website für Reisehefte. Wer angemeldet ist, beschreibt besuchte Orte mit Fotos und Route und bewertet Orte aus anderen Heften. Alle Orte erscheinen auf einer interaktiven Weltkarte. Neue Hefte werden vor der Veröffentlichung in einem Admin-Bereich geprüft. Zugriffsregeln in der Datenbank legen fest, wer was lesen und ändern darf.</p>
+      </div>
+      <figure>
+        <video class="demo" controls muted playsinline preload="none" width="960" height="600" poster="demo-fernweh.jpg" aria-label="Kurze Demo von Fernweh">
+          <source src="demo-fernweh.mp4" type="video/mp4">
+        </video>
+        <figcaption>Demo, 18 Sekunden</figcaption>
+      </figure>
+      <div>
+        <dl class="technik">
+          <div><dt>Sprachen</dt><dd>JavaScript, HTML, CSS, SQL</dd></div>
+          <div><dt>Technik</dt><dd>Supabase (PostgreSQL, Anmeldung, Fotospeicher), Leaflet, OpenStreetMap</dd></div>
+          <div><dt>Werkzeuge</dt><dd>Git, GitHub Pages, Claude</dd></div>
+        </dl>
+        <p class="links"><a href="https://vildanyes.github.io/Fernweh_/" target="_blank" rel="noopener">Website öffnen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a><a href="https://github.com/Vildanyes/Fernweh_" target="_blank" rel="noopener">Code auf GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></p>
+      </div>
+    </article>
+
+    <article class="projekt">
+      <div>
+        <h4>Game of Life</h4>
+        <p>Conways „Spiel des Lebens“ als Desktop-Programm, ein Semesterprojekt. Aus vier einfachen Regeln entstehen auf 70 × 50 Zellen Muster, die wandern, pulsieren oder verschwinden. Simulation, Darstellung und Steuerung sind im Code klar getrennt.</p>
+      </div>
+      <figure id="leben">
+        <canvas width="1400" height="1000" role="img" aria-label="Spielfeld von Game of Life"></canvas>
+        <div class="leiste">
+          <button type="button" data-tu="start">Start</button>
+          <button type="button" data-tu="reset">Leeren</button>
+          <button type="button" data-tu="muster">Muster laden</button>
+          <label>Tempo <input type="range" min="1" max="20" value="14"></label>
+          <output>Generation 0</output>
         </div>
+        <figcaption>Zum Ausprobieren: Zellen anklicken oder mit gedrückter Maus zeichnen, dann Start. Das Original ist in JavaFX geschrieben, diese Fassung für den Browser in JavaScript.</figcaption>
+      </figure>
+      <div>
+        <dl class="technik">
+          <div><dt>Sprachen</dt><dd>Java</dd></div>
+          <div><dt>Technik</dt><dd>JavaFX</dd></div>
+          <div><dt>Werkzeuge</dt><dd>Maven, Git, Claude</dd></div>
+        </dl>
+        <p class="links"><a href="https://github.com/Vildanyes/GameOfLife" target="_blank" rel="noopener">Code auf GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a></p>
       </div>
-      <div class="entry">
-        <div class="date">2022 – heute</div>
-        <div>
-          <h3>Nachhilfelehrerin</h3>
-          <ul><li>Mathematik, Physik und Deutsch</li></ul>
-        </div>
+    </article>
+  </section>
+
+  <!-- ===== ZERTIFIKATE =====
+       Genauso: Zeile kopieren, bei href="..." den Link oder die PDF-Datei eintragen. -->
+  <section id="zertifikate">
+    <h2>Zertifikate</h2>
+    <a class="ansehen" href="https://github.com/" target="_blank" rel="noopener">Zertifikat ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+  </section>
+
+  <!-- ===== BILDUNG ===== -->
+  <section id="bildung">
+    <h2>Bildung</h2>
+    <div class="eintrag">
+      <div class="datum">10/2024 – heute</div>
+      <div><h3>B.Sc. Applied Computer Sciences</h3><p>Hochschule Mainz</p></div>
+    </div>
+    <div class="eintrag">
+      <div class="datum">03/2019 – 07/2023</div>
+      <div><h3>Sebastian-Münster-Gymnasium</h3><p>Ingelheim am Rhein</p></div>
+    </div>
+  </section>
+
+  <!-- ===== IT-KENNTNISSE ===== -->
+  <section id="kenntnisse">
+    <h2>IT-Kenntnisse</h2>
+    <ul class="koennen">
+      <li>Java</li><li>JavaFX</li><li>SQL</li><li>PostgreSQL</li><li>HTML</li><li>CSS</li>
+      <li>Git</li><li>GitHub</li><li>Docker</li><li>Projektmanagement</li><li>LLM</li>
+    </ul>
+  </section>
+
+  <section id="sprachen">
+    <h2>Sprachen</h2>
+    <div class="sprache"><b>Türkisch</b><span>Muttersprache</span></div>
+    <div class="sprache"><b>Deutsch</b><span>verhandlungssicher</span></div>
+    <div class="sprache"><b>Englisch</b><span>verhandlungssicher</span></div>
+  </section>
+
+  <!-- ===== KONTAKT + LEBENSLAUF ===== -->
+  <section id="kontakt" class="schluss">
+    <h2>Kontakt</h2>
+    <p>Ich freue mich über Ihre Nachricht.</p>
+    <a class="mail" href="mailto:yesildalvildan@gmail.com">yesildalvildan@gmail.com</a>
+    <p class="ort">Mainz</p>
+    <div class="cv" id="lebenslauf">
+      <h3>Lebenslauf als PDF</h3>
+      <div class="knoepfe">
+        <a class="knopf voll" href="lebenslauf.pdf" target="_blank" rel="noopener">Ansehen</a>
+        <a class="knopf" href="lebenslauf.pdf" download="Lebenslauf_Vildan_Nur_Yesildal.pdf">Herunterladen</a>
       </div>
-      <div class="entry">
-        <div class="date">09/2023 – 08/2024</div>
-        <div><h3>Freiwilliges Soziales Jahr (FSJ)</h3></div>
-      </div>
+    </div>
+    <footer>© 2026 Vildan Nur Yesildal</footer>
+  </section>
 
-      <p class="sub">Ehrenamt</p>
-      <div class="entry">
-        <div class="date">04/2026 – heute</div>
-        <div>
-          <h3>Mikroprojektkoordination „Junge Frauen im Dialog“</h3>
-          <p class="org">Mainz Kultur und Dialog e.V., Mainz</p>
-          <ul>
-            <li>Planung und Durchführung interkultureller und interreligiöser Veranstaltungen</li>
-            <li>Organisation monatlicher Dialogveranstaltungen</li>
-            <li>Netzwerkaufbau mit sozialen und interkulturellen Einrichtungen</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+</main>
 
-    <!-- ===== PROJEKTE (werden aus der Liste PROJEKTE unten im Skript erzeugt) ===== -->
-    <section id="projekte" class="reveal">
-      <div class="sec-head"><svg class="sprig" viewBox="0 0 30 30"><path pathLength="1" d="M4 27 C10 20 16 13 25 4 M11 19 C8 15 8 12 9 9 C12 12 12 16 11 19 M17 13 C20 12 23 12 26 14 C22 16 19 15 17 13 M20 9 C19 6 20 3 22 2 C23 5 22 7 20 9"/></svg><h2>Projekte</h2><span class="rule"></span></div>
-      <div class="cards" id="projekt-liste"></div>
-    </section>
+<!-- ---------- Planet (WebGL) ---------- -->
+<script id="planet" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 mitte;      // Mittelpunkt in Pixeln
+uniform float radius, zeit, hell, dpr;
+uniform vec3 licht;
 
-    <!-- ===== ZERTIFIKATE (werden aus der Liste ZERTIFIKATE unten im Skript erzeugt) ===== -->
-    <section id="zertifikate" class="reveal">
-      <div class="sec-head"><svg class="sprig" viewBox="0 0 30 30"><path pathLength="1" d="M4 27 C10 20 16 13 25 4 M11 19 C8 15 8 12 9 9 C12 12 12 16 11 19 M17 13 C20 12 23 12 26 14 C22 16 19 15 17 13 M20 9 C19 6 20 3 22 2 C23 5 22 7 20 9"/></svg><h2>Zertifikate</h2><span class="rule"></span></div>
-      <div class="cards" id="zertifikat-liste"></div>
-    </section>
+float hash(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float hash2(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float noise(vec3 x){
+  vec3 i = floor(x), f = fract(x); f = f*f*(3. - 2.*f);
+  return mix(mix(mix(hash(i), hash(i+vec3(1,0,0)), f.x), mix(hash(i+vec3(0,1,0)), hash(i+vec3(1,1,0)), f.x), f.y),
+             mix(mix(hash(i+vec3(0,0,1)), hash(i+vec3(1,0,1)), f.x), mix(hash(i+vec3(0,1,1)), hash(i+vec3(1,1,1)), f.x), f.y), f.z);
+}
+float fbm(vec3 p){ float a = .5, s = 0.; for(int i = 0; i < 5; i++){ s += a*noise(p); p = p*2.03 + 7.1; a *= .5; } return s; }
+float grob(vec3 p){ return .5*noise(p) + .25*noise(p*2.03 + 7.1) + .125*noise(p*4.12 + 21.5) + .05; }
+mat2 dreh(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 
-    <!-- ===== BILDUNG ===== -->
-    <section id="bildung" class="reveal">
-      <div class="sec-head"><svg class="sprig" viewBox="0 0 30 30"><path pathLength="1" d="M4 27 C10 20 16 13 25 4 M11 19 C8 15 8 12 9 9 C12 12 12 16 11 19 M17 13 C20 12 23 12 26 14 C22 16 19 15 17 13 M20 9 C19 6 20 3 22 2 C23 5 22 7 20 9"/></svg><h2>Bildung</h2><span class="rule"></span></div>
-      <div class="entry">
-        <div class="date">10/2024 – heute</div>
-        <div><h3>B.Sc. Applied Computer Sciences</h3><p class="org">Hochschule Mainz</p></div>
-      </div>
-      <div class="entry">
-        <div class="date">03/2019 – 07/2023</div>
-        <div><h3>Sebastian-Münster-Gymnasium</h3><p class="org">Ingelheim am Rhein</p></div>
-      </div>
-    </section>
+float sterne(vec2 p, float zelle, float dichte){
+  vec2 g = floor(p / zelle), f = fract(p / zelle) - .5;
+  float h = hash2(g);
+  if(h > dichte) return 0.;
+  vec2 o = (vec2(hash2(g + 11.), hash2(g + 37.)) - .5) * .7;
+  float funkeln = .65 + .35 * sin(zeit * (.6 + 2.*hash2(g + 5.)) + h * 900.);
+  return smoothstep(1.5, .2, length(f - o) * zelle) * funkeln * (.35 + .65 * hash2(g + 71.));
+}
 
-    <!-- ===== KENNTNISSE ===== -->
-    <section id="kenntnisse" class="reveal">
-      <div class="sec-head"><svg class="sprig" viewBox="0 0 30 30"><path pathLength="1" d="M4 27 C10 20 16 13 25 4 M11 19 C8 15 8 12 9 9 C12 12 12 16 11 19 M17 13 C20 12 23 12 26 14 C22 16 19 15 17 13 M20 9 C19 6 20 3 22 2 C23 5 22 7 20 9"/></svg><h2>Kenntnisse</h2><span class="rule"></span></div>
-      <ul class="skills">
-        <li>Java</li><li>JavaFX</li><li>SQL</li><li>HTML</li><li>CSS</li>
-        <li>Git</li><li>GitHub</li><li>Projektmanagement</li><li>LLM</li>
-      </ul>
-      <p class="sub">Sprachen</p>
-      <div class="lang"><b>Türkisch</b><span>Muttersprache</span></div>
-      <div class="lang"><b>Deutsch</b><span>verhandlungssicher</span></div>
-      <div class="lang"><b>Englisch</b><span>verhandlungssicher</span></div>
-    </section>
+vec3 farbe(float t){
+  vec3 a = vec3(.03,.13,.27), b = vec3(.08,.50,.55), c = vec3(1.,.86,.66), d = vec3(1.,.43,.25), e = vec3(.62,.13,.27);
+  t = clamp(t, 0., 1.);
+  if(t < .25) return mix(a, b, smoothstep(0., .25, t));
+  if(t < .5)  return mix(b, c, smoothstep(.25, .5, t));
+  if(t < .75) return mix(c, d, smoothstep(.5, .75, t));
+  return mix(d, e, smoothstep(.75, 1., t));
+}
 
-    <!-- ===== KONTAKT + LEBENSLAUF ===== -->
-    <section id="kontakt" class="reveal">
-      <div class="sec-head"><svg class="sprig" viewBox="0 0 30 30"><path pathLength="1" d="M4 27 C10 20 16 13 25 4 M11 19 C8 15 8 12 9 9 C12 12 12 16 11 19 M17 13 C20 12 23 12 26 14 C22 16 19 15 17 13 M20 9 C19 6 20 3 22 2 C23 5 22 7 20 9"/></svg><h2>Kontakt</h2><span class="rule"></span></div>
-      <div class="contact">
-        <p>Ich freue mich über Ihre Nachricht.</p>
-        <a class="mail" href="mailto:yesildalvildan@gmail.com">yesildalvildan@gmail.com</a>
-        <p style="margin-top:10px;color:var(--muted)">Mainz</p>
-      </div>
+void main(){
+  vec2 px = gl_FragCoord.xy;
+  vec2 uv = (px - mitte) / radius;
+  float r = length(uv), kante = 1.5 / radius;
+  vec3 L = normalize(licht);
+  vec3 col = vec3(0.);
+  if(r > .99) col = vec3(sterne(px / dpr, 46., .30) + sterne(px / dpr + 500., 90., .35)) * vec3(.92,.95,1.) * mix(.45, 1., hell);
 
-      <div class="cv" id="lebenslauf">
-        <h3>Lebenslauf</h3>
-        <p>Mein vollständiger Lebenslauf als PDF</p>
-        <div class="buttons">
-          <a class="btn solid" href="lebenslauf.pdf" target="_blank" rel="noopener">Ansehen</a>
-          <a class="btn line" href="lebenslauf.pdf" download="Lebenslauf_Vildan_Nur_Yesildal.pdf">Herunterladen</a>
-        </div>
-      </div>
-    </section>
+  // Atmosphäre ausserhalb der Kugel
+  if(r > .99){
+    float seite = smoothstep(-.45, 1., dot(normalize(vec3(uv, .12)), L));
+    col += vec3(.16,.55,.72) * exp(-(r - 1.) * 9.) * seite * .55 * hell;
+  }
 
-  </main>
+  // Planet
+  if(r < 1.){
+    vec3 n = vec3(uv, sqrt(max(0., 1. - r*r)));
+    vec3 p = n;
+    p.xy = dreh(.38) * p.xy;
+    p.xz = dreh(zeit * .055) * p.xz;
+    vec3 q = vec3(p.x, p.y * 2.4, p.z);
+    float w1 = grob(q * 1.7 + vec3(0., zeit * .012, 3.));
+    float w2 = fbm(q * 3.2 + vec3(w1 * 2.6, 1.7, w1 * 1.8));
+    float band = p.y * 3.1 + (w1 - .5) * 1.9 + (w2 - .5) * 1.1;
+    float t = .5 + .5 * sin(band * 2.1 + .6);
+    vec3 f = farbe(t * .92 + (w2 - .5) * .35);
+    f *= .72 + .56 * w2;
+    float wolke = smoothstep(.54, .80, grob(q * 2.6 + vec3(zeit * .02, 9., w2 * 1.4)));
+    f = mix(f, vec3(1.,.97,.93), wolke * .62);
 
-  <footer>© 2026 Vildan Nur Yesildal</footer>
-</div>
+    float d = dot(n, L);
+    float relief = (w2 - w1) * .35;
+    float tag = smoothstep(-.10, .85, d + relief * .35);
+    vec3 s = f * tag * 1.25;
+    s += vec3(1.,.36,.16) * smoothstep(-.16, .04, d) * smoothstep(.30, .04, d) * .10;     // Dämmerung
+    s += vec3(.20,.66,.85) * pow(1. - n.z, 3.2) * smoothstep(-.25, .7, d) * .95;             // Rand der Atmosphäre
+    vec3 h = normalize(L + vec3(0., 0., 1.));
+    s += vec3(1.,.9,.8) * pow(max(0., dot(n, h)), 34.) * .12;
+    s = s / (1. + s * .22);
+    col = mix(col, s * hell, smoothstep(1., 1. - kante * 1.5, r));
+  }
+
+  // Kleiner Mond auf einer Umlaufbahn
+  float a = zeit * .16 + .5;
+  vec3 m = vec3(cos(a) * 1.2, sin(a) * .42 + cos(a) * .22, sin(a) * 1.2);
+  float mr = .085 * (1. + m.z * .12);
+  vec2 mu = (uv - m.xy) / mr;
+  float ml = length(mu);
+  if(ml < 1. && (m.z > 0. || r > 1.)){
+    vec3 n = vec3(mu, sqrt(1. - ml*ml));
+    float g = .5 + .55 * fbm(n * 3.4 + 4.);
+    col = mix(col, vec3(.95,.90,.84) * g * (smoothstep(-.05, .8, dot(n, L)) + .012) * hell, smoothstep(1., 1. - kante / mr * 1.5, ml));
+  }
+
+  col = pow(max(col, 0.), vec3(.92));
+  col += (hash2(px + fract(zeit) * 61.) - .5) / 255.;
+  gl_FragColor = vec4(col, 1.);
+}
+</script>
 
 <script>
-/* =====================================================================
-   PROJEKTE & ZERTIFIKATE
-   Neues Projekt / Zertifikat hinzufügen: einen Block { ... } kopieren,
-   ausfüllen und mit Komma an die Liste anhängen. "link" ist die Adresse,
-   die beim Klick auf die Karte geöffnet wird (GitHub, Demo, PDF ...).
-   ===================================================================== */
-const PROJEKTE = [
-  {
-    titel: "Projektname",
-    beschreibung: "2–3 Sätze: Was macht das Projekt, welches Problem löst es, was war deine Rolle?",
-    technologien: ["Java", "JavaFX", "SQL"],
-    link: "https://github.com/"
-  },
-  {
-    titel: "Projektname",
-    beschreibung: "Kurze Beschreibung des Projekts.",
-    technologien: ["HTML", "CSS"],
-    link: "https://github.com/"
+(() => {
+  const root = document.documentElement;
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const feineMaus = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const klemme = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const misch = (a, b, t) => a + (b - a) * t;
+  const weich = t => t * t * (3 - 2 * t);
+
+  /* ---------- Menü: aktueller Abschnitt ---------- */
+  const links = [...document.querySelectorAll("nav a")];
+  links.forEach(a => a.dataset.label = a.textContent);
+  const ziele = links.map(a => document.querySelector(a.getAttribute("href")));
+  let aktiv = null;
+  function menue() {
+    let i = 0;
+    ziele.forEach((z, k) => { if (z.getBoundingClientRect().top <= innerHeight * .4) i = k; });
+    if (scrollY + innerHeight >= root.scrollHeight - 4) i = links.length - 1;
+    const a = links[i];
+    if (a === aktiv) return;
+    if (aktiv) { aktiv.classList.remove("active"); aktiv.removeAttribute("aria-current"); }
+    a.classList.add("active"); a.setAttribute("aria-current", "true");
+    aktiv = a;
+    const leiste = a.parentElement;
+    if (leiste.scrollWidth > leiste.clientWidth + 1)
+      leiste.scrollTo({ left: a.offsetLeft - leiste.clientWidth / 2 + a.offsetWidth / 2, behavior: ruhig ? "auto" : "smooth" });
   }
-];
+  addEventListener("scroll", menue, { passive: true });
+  addEventListener("resize", menue);
+  menue();
 
-const ZERTIFIKATE = [
-  {
-    titel: "Name des Zertifikats",
-    aussteller: "Ausstellende Organisation",
-    datum: "MM/JJJJ",
-    link: "https://"          // Link zur Verifizierung oder z. B. "zertifikate/name.pdf"
+  /* ---------- Planet ---------- */
+  const himmel = document.getElementById("himmel");
+  const gl = himmel.getContext("webgl", { alpha: false, antialias: false, powerPreference: "high-performance" });
+  let u = null, qualitaet = Math.min(devicePixelRatio || 1, 1.5);
+  if (gl) {
+    const bau = (typ, code) => { const s = gl.createShader(typ); gl.shaderSource(s, code); gl.compileShader(s); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, bau(gl.VERTEX_SHADER, "attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }"));
+    gl.attachShader(prog, bau(gl.FRAGMENT_SHADER, document.getElementById("planet").textContent));
+    gl.linkProgram(prog);
+    if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, "p");
+      gl.vertexAttribPointer(gl.getAttribLocation(prog, "p"), 2, gl.FLOAT, false, 0, 0);
+      u = {}; ["mitte", "radius", "zeit", "hell", "dpr", "licht"].forEach(n => u[n] = gl.getUniformLocation(prog, n));
+      root.classList.add("gl");
+    } else console.error(gl.getProgramInfoLog(prog));
   }
-];
+  if (!u) himmel.style.display = "none";
+  himmel.addEventListener("webglcontextlost", () => { u = null; himmel.style.display = "none"; root.classList.remove("gl"); });
 
-/* ---------- Karten erzeugen ---------- */
-function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
-function card(inner, link) {
-  return link
-    ? `<a class="card" href="${esc(link)}" target="_blank" rel="noopener">${inner}</a>`
-    : `<div class="card">${inner}</div>`;
-}
-document.getElementById("projekt-liste").innerHTML = PROJEKTE.length
-  ? PROJEKTE.map(p => card(
-      `<p class="kind">Projekt</p><h3>${esc(p.titel)}</h3><p>${esc(p.beschreibung)}</p>` +
-      `<ul class="tags">${(p.technologien || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>` +
-      (p.link ? `<span class="go">Projekt ansehen</span>` : ""), p.link)).join("")
-  : `<p class="empty">Projekte folgen in Kürze.</p>`;
-document.getElementById("zertifikat-liste").innerHTML = ZERTIFIKATE.length
-  ? ZERTIFIKATE.map(z => card(
-      `<p class="kind">${esc(z.datum)}</p><h3>${esc(z.titel)}</h3><p>${esc(z.aussteller)}</p>` +
-      (z.link ? `<span class="go">Zertifikat ansehen</span>` : ""), z.link)).join("")
-  : `<p class="empty">Zertifikate folgen in Kürze.</p>`;
+  const kontakt = document.getElementById("kontakt");
+  const maus = { x: innerWidth * .7, y: innerHeight * .5, da: false, zuletzt: -1e9 };
+  let W, H, sanftX = 0, sanftY = 0, lauf = scrollY;
 
-/* ---------- Blumen-Zeichnung (Linienkunst) ---------- */
-const PETAL = "M0 0 C-9 -10 -10 -27 0 -37 C10 -27 9 -10 0 0 Z";
-function bloom(scale) {
-  let p = "";
-  for (let i = 0; i < 5; i++) {
-    p += `<g transform="rotate(${i * 72 + 8})"><path d="${PETAL}"/><path class="stroke-only" d="M0 -6 C-1 -14 -1 -20 0 -26"/></g>`;
+  function groesse() {
+    W = innerWidth; H = innerHeight;
+    if (u) {
+      himmel.width = Math.round(W * qualitaet); himmel.height = Math.round(H * qualitaet);
+      gl.viewport(0, 0, himmel.width, himmel.height);
+    }
+    spur.width = W * spurDpr; spur.height = H * spurDpr;
   }
-  p += `<path class="stroke-only" d="M0 0 L-4 -13 M0 0 L0 -15 M0 0 L4 -13"/>
-        <circle cx="-4" cy="-13" r="1.5"/><circle cx="0" cy="-15" r="1.5"/><circle cx="4" cy="-13" r="1.5"/>`;
-  return `<g transform="scale(${scale})"><g class="spin">${p}</g></g>`;
-}
-function bud() {
-  return `<g class="bud">
-    <path d="M0 0 C-11 -12 -12 -33 -2 -47 C8 -35 10 -14 0 0 Z"/>
-    <path class="stroke-only" d="M0 -2 C6 -12 9 -26 3 -40"/>
-    <path d="M0 0 C-8 -3 -15 -9 -18 -18 C-9 -14 -3 -8 0 0 Z"/>
-    <path d="M0 0 C8 -3 15 -7 21 -14 C12 -12 5 -7 0 0 Z"/>
-  </g>`;
-}
-function flowerSVG() {
-  return `<svg viewBox="-30 -10 240 460" xmlns="http://www.w3.org/2000/svg">
-    <path class="stroke-only" d="M72 450 C69 390 72 330 82 272 C92 220 96 170 84 116"/>
-    <path class="stroke-only" d="M86 252 C72 226 60 206 54 184"/>
-    <path class="stroke-only" d="M89 232 C106 206 120 180 128 156"/>
-    <path d="M80 304 C104 270 121 236 123 194 C104 226 88 264 80 304 Z"/>
-    <path class="stroke-only" d="M81 298 C98 268 112 234 121 202"/>
-    <path d="M74 366 C52 338 46 304 54 272 C67 302 73 334 74 366 Z"/>
-    <path class="stroke-only" d="M73 360 C61 334 55 304 55 276"/>
-    <g transform="translate(128 156) rotate(20)">${bud()}</g>
-    <g transform="translate(54 182)">${bloom(0.8)}</g>
-    <g transform="translate(84 112)">${bloom(1)}</g>
-  </svg>`;
-}
-const floras = [...document.querySelectorAll(".flora")];
-floras.forEach(f => f.insertAdjacentHTML("beforeend", flowerSVG()));
 
-/* ---------- Bewegung beim Scrollen ---------- */
-const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const spins = floras.map(f => [...f.querySelectorAll(".spin")]);
-const buds = floras.map(f => f.querySelector(".bud"));
-let target = window.scrollY, current = target, raf = null;
+  function planet(sek) {
+    if (!u) return;
+    const schmal = W < 700;
+    const a = weich(klemme(lauf / (H * .9)));                                         // Start -> Seite
+    const b = weich(klemme(1 - (kontakt.offsetTop - lauf) / (H * .95)));              // Seite -> Aufgang am Schluss
+    const start = schmal ? { x: W * .60, y: H * .74, r: W * .47 } : { x: W * .735, y: H * .53, r: Math.min(H * .41, W * .27) };
+    const seite = schmal ? { x: W * 1.02, y: H * .55, r: W * .52 } : { x: W * 1.01, y: H * .54, r: Math.min(H * .56, W * .32) };
+    const endR = Math.max(W * .75, H * .8);
+    const ende = { x: W * .5, y: H * (schmal ? .80 : .77) + endR, r: endR };
+    const p = {};
+    for (const k of ["x", "y", "r"]) p[k] = misch(misch(start[k], seite[k], a), ende[k], b);
+    const hellSeite = W < 1100 ? .30 : .85;
+    const hell = misch(misch(1, hellSeite, a), .82, b);
 
-function render() {
-  current += (target - current) * 0.08;               // weiches Nachlaufen
-  const y = current;
-  floras.forEach((f, i) => {
-    const dir = i === 0 ? 1 : -1;
-    f.style.transform = `rotate(${Math.sin(y / 420 + i) * 3.2 * dir}deg)`;   // ganze Blume wiegt sich
-    spins[i].forEach((s, k) => {
-      const d = y * (k === 0 ? 0.07 : -0.05) * dir;                        // Blüten drehen sich
-      s.setAttribute("transform", `rotate(${d.toFixed(2)})`);
-    });
-    buds[i].setAttribute("transform", `rotate(${(Math.sin(y / 260 + i) * 9).toFixed(2)})`); // Knospe nickt
+    const auf = ruhig ? 1 : 1 - Math.pow(1 - klemme(sek / 2.8), 3);                    // Sonnenaufgang beim Laden
+    const l0 = [.78, misch(.15, .42, auf), misch(-.85, .50, auf)], l1 = [-.72, .45, .52], l2 = [.12, .95, .28];
+    const l = l0.map((v, i) => misch(misch(v, l1[i], a), l2[i], b));
+    l[0] += sanftX * .35; l[1] -= sanftY * .25;                                        // Licht folgt der Maus
+
+    const q = qualitaet;
+    gl.uniform2f(u.mitte, (p.x - sanftX * 14) * q, (H - p.y + sanftY * 14) * q);
+    gl.uniform1f(u.radius, p.r * q);
+    gl.uniform1f(u.zeit, ruhig ? 12 : sek + 12);
+    gl.uniform1f(u.hell, hell);
+    gl.uniform1f(u.dpr, q);
+    gl.uniform3f(u.licht, l[0], l[1], l[2]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /* ---------- Lichtfäden, die der Maus folgen ---------- */
+  const spur = document.getElementById("spur"), ctx = spur.getContext("2d");
+  const spurDpr = Math.min(devicePixelRatio || 1, 2);
+  const FARBEN = ["255,138,92", "255,214,165", "63,186,184", "214,72,98"];
+  const FAEDEN = 16, PUNKTE = 42;
+  const faeden = Array.from({ length: FAEDEN }, (_, i) => ({
+    feder: .32 + i / FAEDEN * .16 + Math.random() * .02,
+    reib: .52 + Math.random() * .035,
+    farbe: FARBEN[i % FARBEN.length],
+    pkt: Array.from({ length: PUNKTE }, () => ({ x: maus.x, y: maus.y, vx: 0, vy: 0 }))
+  }));
+  function fadenSchritt() {
+    for (const f of faeden) {
+      let k = f.feder, vor = null;
+      for (const n of f.pkt) {
+        const zx = vor ? vor.x : maus.x, zy = vor ? vor.y : maus.y;
+        n.vx += (zx - n.x) * k; n.vy += (zy - n.y) * k;
+        if (vor) { n.vx += vor.vx * .25; n.vy += vor.vy * .25; }
+        n.vx *= f.reib; n.vy *= f.reib;
+        n.x += n.vx; n.y += n.vy;
+        k *= .98; vor = n;
+      }
+    }
+  }
+  let sichtbar = 0;
+  function fadenBild() {
+    ctx.setTransform(spurDpr, 0, 0, spurDpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    if (sichtbar < .01) return;
+    ctx.globalCompositeOperation = "lighter"; ctx.lineWidth = 1.3; ctx.lineCap = "round";
+    for (const f of faeden) {
+      const p = f.pkt;
+      ctx.strokeStyle = `rgba(${f.farbe},${.34 * sichtbar})`;
+      ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y);
+      for (let i = 1; i < PUNKTE - 1; i++) ctx.quadraticCurveTo(p[i].x, p[i].y, (p[i].x + p[i + 1].x) / 2, (p[i].y + p[i + 1].y) / 2);
+      ctx.stroke();
+    }
+  }
+
+  /* ---------- Mauszeiger ---------- */
+  const zeiger = document.getElementById("zeiger"), ring = document.getElementById("ring");
+  const rp = { x: maus.x, y: maus.y };
+  if (feineMaus) {
+    addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      if (!maus.da) {
+        maus.da = true;
+        rp.x = e.clientX; rp.y = e.clientY;
+        faeden.forEach(f => f.pkt.forEach(n => { n.x = e.clientX; n.y = e.clientY; }));
+        if (!ruhig) root.classList.add("maus");
+      }
+      maus.x = e.clientX; maus.y = e.clientY; maus.zuletzt = performance.now();
+      root.classList.remove("maus-weg");
+      zeiger.style.transform = `translate(${maus.x}px,${maus.y}px)`;
+      ring.classList.toggle("link", !!e.target.closest?.("a, button, input"));
+      if (e.target.closest?.("video")) root.classList.add("maus-weg");        // im Video gilt der normale Mauszeiger
+    }, { passive: true });
+    addEventListener("pointerdown", () => ring.classList.add("klick"));
+    addEventListener("pointerup", () => ring.classList.remove("klick"));
+    root.addEventListener("mouseleave", () => root.classList.add("maus-weg"));
+  }
+
+  /* ---------- Hauptschleife ---------- */
+  groesse();
+  addEventListener("resize", () => { groesse(); if (ruhig) { lauf = scrollY; planet(0); } });
+  if (ruhig) {
+    planet(0);
+    addEventListener("scroll", () => { lauf = scrollY; planet(0); }, { passive: true });
+    return;
+  }
+  const t0 = performance.now();
+  let vorher = t0, rest = 0, zaehler = 0, summe = 0, probe = null, fertig = false;
+  function bild(jetzt) {
+    const dt = Math.min(100, jetzt - vorher); vorher = jetzt;
+    rest = Math.min(rest + dt, 50);
+    while (rest >= 16.6) {                         // feste Schritte: gleiches Tempo auf 60- und 144-Hz-Monitoren
+      rest -= 16.6;
+      if (maus.da) fadenSchritt();
+      rp.x += (maus.x - rp.x) * .17; rp.y += (maus.y - rp.y) * .17;
+      lauf += (scrollY - lauf) * .11;
+      sanftX += ((maus.da ? maus.x / W * 2 - 1 : 0) - sanftX) * .045;
+      sanftY += ((maus.da ? maus.y / H * 2 - 1 : 0) - sanftY) * .045;
+      sichtbar += ((jetzt - maus.zuletzt < 1400 ? 1 : 0) - sichtbar) * .05;
+    }
+    // zu langsam? Dann den Planeten etwas gröber zeichnen
+    // (bringt das nichts, liegt es nicht am Planeten und die volle Schärfe kommt zurück)
+    if (u && !fertig && jetzt - t0 > 1500) {
+      summe += dt;
+      if (++zaehler === 45) {
+        const mittel = summe / 45; zaehler = summe = 0;
+        if (probe && mittel > probe.mittel * .85) { qualitaet = probe.q; fertig = true; groesse(); }
+        else if (mittel > 27 && qualitaet > .5) { probe = { mittel, q: qualitaet }; qualitaet = Math.max(.5, qualitaet * .7); groesse(); }
+        else probe = null;
+      }
+    }
+    planet((jetzt - t0) / 1000);
+    if (maus.da) { fadenBild(); ring.style.transform = `translate(${rp.x}px,${rp.y}px)`; }
+    requestAnimationFrame(bild);
+  }
+  requestAnimationFrame(bild);
+})();
+</script>
+<script>
+/* ---------- Game of Life: Regeln und Farben wie in Grid.java und GridCanvas.java ---------- */
+(() => {
+  const feld = document.getElementById("leben"), cv = feld.querySelector("canvas"), g = cv.getContext("2d");
+  const start = feld.querySelector("[data-tu=start]"), tempo = feld.querySelector("input"), anzeige = feld.querySelector("output");
+  const ROWS = 50, COLS = 70, Z = cv.width / COLS;
+  let zellen = new Uint8Array(ROWS * COLS), generation = 0, uhr = 0;
+
+  function zeichne() {
+    g.fillStyle = "#1a1a2e"; g.fillRect(0, 0, cv.width, cv.height);
+    g.fillStyle = "#2ecc71";
+    for (let i = 0; i < zellen.length; i++) if (zellen[i]) g.fillRect(i % COLS * Z + 1, (i / COLS | 0) * Z + 1, Z - 1, Z - 1);
+    g.strokeStyle = "#2c2c4e"; g.lineWidth = 1; g.beginPath();
+    for (let r = 0; r <= ROWS; r++) { g.moveTo(0, r * Z); g.lineTo(cv.width, r * Z); }
+    for (let c = 0; c <= COLS; c++) { g.moveTo(c * Z, 0); g.lineTo(c * Z, cv.height); }
+    g.stroke();
+    anzeige.textContent = "Generation " + generation;
+  }
+  function naechste() {
+    const neu = new Uint8Array(zellen.length);
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      let n = 0;                                          // die Ränder sind verbunden, wie im Original
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++)
+        if (dr || dc) n += zellen[(r + dr + ROWS) % ROWS * COLS + (c + dc + COLS) % COLS];
+      neu[r * COLS + c] = n === 3 || (n === 2 && zellen[r * COLS + c]) ? 1 : 0;
+    }
+    zellen = neu; generation++; zeichne();
+  }
+  function takt() { naechste(); uhr = setTimeout(takt, 510 - tempo.value * 25); }
+  function stopp() { clearTimeout(uhr); uhr = 0; start.textContent = "Start"; }
+  function leeren() { stopp(); zellen.fill(0); generation = 0; }
+  function muster() {                                     // Gosper-Gleiterkanone und ein Pulsar
+    leeren();
+    const setze = (r0, c0, zeilen) => zeilen.forEach((z, r) => [...z].forEach((x, c) => { if (x === "O") zellen[(r0 + r) * COLS + c0 + c] = 1; }));
+    setze(4, 4, ["........................O", "......................O.O", "............OO......OO............OO", "...........O...O....OO............OO", "OO........O.....O...OO", "OO........O...O.OO....O.O", "..........O.....O.......O", "...........O...O", "............OO"]);
+    setze(30, 8, ["..OOO...OOO", "", "O....O.O....O", "O....O.O....O", "O....O.O....O", "..OOO...OOO", "", "..OOO...OOO", "O....O.O....O", "O....O.O....O", "O....O.O....O", "", "..OOO...OOO"]);
+  }
+
+  let malt = false, letzte = -1;
+  function zelle(e) {
+    const b = cv.getBoundingClientRect();
+    const c = Math.floor((e.clientX - b.left) / b.width * COLS), r = Math.floor((e.clientY - b.top) / b.height * ROWS);
+    return c >= 0 && c < COLS && r >= 0 && r < ROWS ? r * COLS + c : -1;
+  }
+  cv.addEventListener("pointerdown", e => {
+    if (e.button) return;
+    malt = true; letzte = zelle(e);
+    if (e.pointerType !== "touch") { cv.setPointerCapture(e.pointerId); if (letzte >= 0) zellen[letzte] ^= 1; zeichne(); }
   });
-  if (Math.abs(target - current) > 0.3) raf = requestAnimationFrame(render);
-  else raf = null;
-}
-if (!reduce) {
-  addEventListener("scroll", () => { target = window.scrollY; if (!raf) raf = requestAnimationFrame(render); }, { passive: true });
-  render();
-}
+  cv.addEventListener("pointermove", e => {
+    if (!malt) return;
+    const i = zelle(e);
+    if (i < 0 || i === letzte) return;
+    const von = letzte < 0 ? i : letzte, r0 = von / COLS | 0, c0 = von % COLS, dr = (i / COLS | 0) - r0, dc = i % COLS - c0;
+    const n = Math.max(Math.abs(dr), Math.abs(dc), 1);    // bei schnellen Bewegungen keine Lücken lassen
+    for (let k = 1; k <= n; k++) zellen[Math.round(r0 + dr * k / n) * COLS + Math.round(c0 + dc * k / n)] = 1;
+    letzte = i; zeichne();
+  });
+  cv.addEventListener("pointerup", e => {                 // auf dem Handy erst beim Loslassen, damit Scrollen nichts malt
+    if (malt && e.pointerType === "touch" && letzte === zelle(e) && letzte >= 0) { zellen[letzte] ^= 1; zeichne(); }
+    malt = false;
+  });
+  cv.addEventListener("pointercancel", () => { malt = false; });
 
-/* ---------- Abschnitte einblenden ---------- */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
-}, { rootMargin: "0px 0px -15% 0px", threshold: 0.05 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-/* ---------- Aktiver Menüpunkt: der Abschnitt, in dem man gerade ist ---------- */
-const navLinks = [...document.querySelectorAll("nav a")];
-navLinks.forEach(a => a.dataset.label = a.textContent);
-const navSections = navLinks.map(a => document.querySelector(a.getAttribute("href")));
-let activeLink = null;
-function spy() {
-  const line = innerHeight * 0.35;
-  let idx = 0;
-  navSections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) idx = i; });
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) idx = navSections.length - 1; // ganz unten
-  const a = navLinks[idx];
-  if (a !== activeLink) {
-    if (activeLink) activeLink.classList.remove("active");
-    a.classList.add("active");
-    const bar = a.parentElement;                                   // auf dem Handy Menü seitlich mitscrollen
-    if (bar.scrollWidth > bar.clientWidth + 1)
-      bar.scrollTo({ left: idx === 0 ? 0 : a.offsetLeft - bar.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" });
-    activeLink = a;
-  }
-}
-addEventListener("scroll", spy, { passive: true });
-addEventListener("resize", spy);
-spy();
+  start.addEventListener("click", () => { if (uhr) stopp(); else { start.textContent = "Pause"; takt(); } });
+  feld.querySelector("[data-tu=reset]").addEventListener("click", () => { leeren(); zeichne(); });
+  feld.querySelector("[data-tu=muster]").addEventListener("click", () => { muster(); zeichne(); });
+  // außer Sicht pausieren
+  if ("IntersectionObserver" in window) new IntersectionObserver(([x]) => { if (!x.isIntersecting && uhr) stopp(); }).observe(feld);
+  muster(); zeichne();
+})();
 </script>
 </body>
 </html>
